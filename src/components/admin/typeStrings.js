@@ -26,6 +26,7 @@ export const WRITABLE_LINK_CODES = [
   'foraging_texas',
   'urban_mushrooms',
   'fruitipedia',
+  'usda',
 ]
 
 export const CATEGORY_OPTIONS = [
