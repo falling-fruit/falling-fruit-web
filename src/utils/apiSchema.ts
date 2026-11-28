@@ -950,13 +950,14 @@ export interface components {
     };
     /** Type properties that can be submitted. At least one name (in `common_names.en` or `scientific_names`) is required. */
     SubmitType: components["schemas"]["BaseType"] & {
-      /** Links to more information, by resource code. Omitted resources are cleared. The `usda` link is read-only. */
+      /** Links to more information, by resource code. Omitted resources are cleared. The `usda` link must be a USDA plant profile URL. */
       urls?: {
         wikipedia?: string;
         eat_the_weeds?: string;
         foraging_texas?: string;
         urban_mushrooms?: string;
         fruitipedia?: string;
+        usda?: string;
       };
       /** Submission notes. */
       notes?: string | null;
@@ -972,7 +973,7 @@ export interface components {
          * - foraging_texas: Foraging Texas (https://www.foragingtexas.com)
          * - urban_mushrooms: Urban Mushrooms (http://urbanmushrooms.com)
          * - fruitipedia: Fruitipedia (http://www.fruitipedia.com)
-         * - usda: USDA Plants Database (https://plants.usda.gov)
+         * - usda: USDA Plants Database (https://plants.sc.egov.usda.gov)
          */
         urls: { [key: string]: string };
       };

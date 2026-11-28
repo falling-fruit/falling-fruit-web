@@ -5,7 +5,6 @@ import CommitInput from './CommitInput'
 import { LINK_LABELS, typeStrings, WRITABLE_LINK_CODES } from './typeStrings'
 import { FieldGrid, Section, SectionTitle } from './typeStyles'
 
-const READ_ONLY_CODE = 'usda'
 const ALWAYS_SHOWN_CODE = 'wikipedia'
 
 const label = (code) => LINK_LABELS[code] ?? code
@@ -14,9 +13,6 @@ const TypeLinks = ({ type, save, isSaving }) => {
   const [addedCodes, setAddedCodes] = useState([])
 
   const urls = type.urls ?? {}
-  const writableUrls = Object.fromEntries(
-    Object.entries(urls).filter(([code]) => code !== READ_ONLY_CODE),
-  )
   const shownCodes = WRITABLE_LINK_CODES.filter(
     (code) =>
       code === ALWAYS_SHOWN_CODE || urls[code] || addedCodes.includes(code),
@@ -26,7 +22,7 @@ const TypeLinks = ({ type, save, isSaving }) => {
   ).map((code) => ({ value: code, label: label(code) }))
 
   const setUrl = (code) => (url) => {
-    const { [code]: _removed, ...remaining } = writableUrls
+    const { [code]: _removed, ...remaining } = urls
     return save({ urls: url ? { ...remaining, [code]: url } : remaining })
   }
 
@@ -47,18 +43,6 @@ const TypeLinks = ({ type, save, isSaving }) => {
             />
           </Fragment>
         ))}
-        {urls[READ_ONLY_CODE] && (
-          <>
-            <span>{label(READ_ONLY_CODE)}</span>
-            <a
-              href={urls[READ_ONLY_CODE]}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {urls[READ_ONLY_CODE]}
-            </a>
-          </>
-        )}
         {addOptions.length > 0 && (
           <>
             <label htmlFor="type-link-add">{typeStrings.links.add}</label>
