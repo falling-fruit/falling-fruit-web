@@ -69,27 +69,29 @@ const panoramaSlice = createSlice({
       state.panoramaCenter = action.payload
     },
   },
-  extraReducers: {
-    [fetchPanoramaLocations.fulfilled]: (state, action) => {
-      const locationMap = new Map()
-      state.locations.forEach((loc) => {
-        locationMap.set(loc.id, loc)
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchPanoramaLocations.fulfilled, (state, action) => {
+        const locationMap = new Map()
+        state.locations.forEach((loc) => {
+          locationMap.set(loc.id, loc)
+        })
+        action.payload.forEach((loc) => {
+          locationMap.set(loc.id, loc)
+        })
+        state.locations = Array.from(locationMap.values())
       })
-      action.payload.forEach((loc) => {
-        locationMap.set(loc.id, loc)
+      .addCase(fetchPanoramaLocations.rejected, (state, action) => {
+        if (!isNetworkError(action.error)) {
+          toast.error(
+            i18next.t('error_message.api.fetch_locations_failed', {
+              message:
+                action.error.message ||
+                i18next.t('error_message.unknown_error'),
+            }),
+          )
+        }
       })
-      state.locations = Array.from(locationMap.values())
-    },
-    [fetchPanoramaLocations.rejected]: (state, action) => {
-      if (!isNetworkError(action.error)) {
-        toast.error(
-          i18next.t('error_message.api.fetch_locations_failed', {
-            message:
-              action.error.message || i18next.t('error_message.unknown_error'),
-          }),
-        )
-      }
-    },
   },
 })
 

@@ -103,116 +103,121 @@ const mapSlice = createSlice({
       }
     },
   },
-  extraReducers: {
-    [updateSelection]: (state) => {
-      state.isFilterUpdated = true
-    },
-    [fetchMapLocations.pending]: (state) => {
-      state.isLoading = true
-    },
-    [fetchMapLocations.rejected]: (state, action) => {
-      state.isLoading = false
-      if (!isNetworkError(action.error)) {
-        toast.error(
-          i18next.t('error_message.api.fetch_locations_failed', {
-            message:
-              action.error.message || i18next.t('error_message.unknown_error'),
-          }),
-        )
-      }
-    },
-    [fetchMapClusters.pending]: (state) => {
-      state.isLoading = true
-    },
-    [fetchMapClusters.rejected]: (state, action) => {
-      state.isLoading = false
-      if (!isNetworkError(action.error)) {
-        toast.error(
-          i18next.t('error_message.api.fetch_clusters_failed', {
-            message:
-              action.error.message || i18next.t('error_message.unknown_error'),
-          }),
-        )
-      }
-    },
-    [editExistingLocation.fulfilled]: (state, action) => {
-      if (state.clusters.length) {
-        return
-      }
-      const index = state.locations.findIndex(
-        (loc) => loc.id === action.payload.id,
-      )
-      if (index !== -1) {
-        state.locations[index] = {
-          ...action.payload,
-          in_list: state.locations[index].in_list,
+  extraReducers: (builder) => {
+    builder
+      .addCase(updateSelection, (state) => {
+        state.isFilterUpdated = true
+      })
+      .addCase(fetchMapLocations.pending, (state) => {
+        state.isLoading = true
+      })
+      .addCase(fetchMapLocations.rejected, (state, action) => {
+        state.isLoading = false
+        if (!isNetworkError(action.error)) {
+          toast.error(
+            i18next.t('error_message.api.fetch_locations_failed', {
+              message:
+                action.error.message ||
+                i18next.t('error_message.unknown_error'),
+            }),
+          )
         }
-      }
-    },
-    [addNewLocation.fulfilled]: (state, action) => {
-      if (state.clusters.length) {
-        return
-      }
-      state.locations.push(action.payload)
-    },
-    [deleteExistingLocation.fulfilled]: (state, action) => {
-      if (state.clusters.length) {
-        return
-      }
-      state.locations = state.locations.filter(
-        (loc) => loc.id !== action.payload,
-      )
-    },
-    [fetchMapLocations.fulfilled]: (state, action) => {
-      if (!state.googleMap) {
-        return
-      }
-      const { north, east, south, west } = state.googleMap.getBounds().toJSON()
-
-      if (state.isFilterUpdated) {
-        state.locations = action.payload
-        state.isFilterUpdated = false
-      } else {
-        const locationsInBounds = state.locations.filter(
-          ({ lat, lng }) =>
-            lat <= north && lng <= east && lat >= south && lng >= west,
+      })
+      .addCase(fetchMapClusters.pending, (state) => {
+        state.isLoading = true
+      })
+      .addCase(fetchMapClusters.rejected, (state, action) => {
+        state.isLoading = false
+        if (!isNetworkError(action.error)) {
+          toast.error(
+            i18next.t('error_message.api.fetch_clusters_failed', {
+              message:
+                action.error.message ||
+                i18next.t('error_message.unknown_error'),
+            }),
+          )
+        }
+      })
+      .addCase(editExistingLocation.fulfilled, (state, action) => {
+        if (state.clusters.length) {
+          return
+        }
+        const index = state.locations.findIndex(
+          (loc) => loc.id === action.payload.id,
         )
-        const locationMap = new Map()
+        if (index !== -1) {
+          state.locations[index] = {
+            ...action.payload,
+            in_list: state.locations[index].in_list,
+          }
+        }
+      })
+      .addCase(addNewLocation.fulfilled, (state, action) => {
+        if (state.clusters.length) {
+          return
+        }
+        state.locations.push(action.payload)
+      })
+      .addCase(deleteExistingLocation.fulfilled, (state, action) => {
+        if (state.clusters.length) {
+          return
+        }
+        state.locations = state.locations.filter(
+          (loc) => loc.id !== action.payload,
+        )
+      })
+      .addCase(fetchMapLocations.fulfilled, (state, action) => {
+        if (!state.googleMap) {
+          return
+        }
+        const { north, east, south, west } = state.googleMap
+          .getBounds()
+          .toJSON()
 
-        locationsInBounds.forEach((loc) => {
-          locationMap.set(loc.id, loc)
-        })
+        if (state.isFilterUpdated) {
+          state.locations = action.payload
+          state.isFilterUpdated = false
+        } else {
+          const locationsInBounds = state.locations.filter(
+            ({ lat, lng }) =>
+              lat <= north && lng <= east && lat >= south && lng >= west,
+          )
+          const locationMap = new Map()
 
-        // add/overwrite with payload locations (these take priority)
-        action.payload.forEach((loc) => {
-          locationMap.set(loc.id, loc)
-        })
+          locationsInBounds.forEach((loc) => {
+            locationMap.set(loc.id, loc)
+          })
 
-        state.locations = Array.from(locationMap.values())
-      }
+          // add/overwrite with payload locations (these take priority)
+          action.payload.forEach((loc) => {
+            locationMap.set(loc.id, loc)
+          })
 
-      state.clusters = []
-      state.isLoading = false
-    },
-    [fetchMapClusters.fulfilled]: (state, action) => {
-      state.clusters = action.payload
-      state.locations = []
-      state.isLoading = false
-    },
-    [addLocationToList.fulfilled]: (state, action) => {
-      const { location } = action.payload
-      const index = state.locations.findIndex((loc) => loc.id === location.id)
-      if (index !== -1) {
-        state.locations[index].in_list = true
-      }
-    },
-    [removeLocationFromList.fulfilled]: (state, action) => {
-      const { locationId, locationStillInAnyList } = action.payload
-      const index = state.locations.findIndex((loc) => loc.id === locationId)
-      if (index !== -1) {
-        state.locations[index].in_list = locationStillInAnyList
-      }
-    },
+          state.locations = Array.from(locationMap.values())
+        }
+
+        state.clusters = []
+        state.isLoading = false
+      })
+      .addCase(fetchMapClusters.fulfilled, (state, action) => {
+        state.clusters = action.payload
+        state.locations = []
+        state.isLoading = false
+      })
+      .addCase(addLocationToList.fulfilled, (state, action) => {
+        const { location } = action.payload
+        const index = state.locations.findIndex((loc) => loc.id === location.id)
+        if (index !== -1) {
+          state.locations[index].in_list = true
+        }
+      })
+      .addCase(removeLocationFromList.fulfilled, (state, action) => {
+        const { locationId, locationStillInAnyList } = action.payload
+        const index = state.locations.findIndex((loc) => loc.id === locationId)
+        if (index !== -1) {
+          state.locations[index].in_list = locationStillInAnyList
+        }
+      })
   },
 })
 

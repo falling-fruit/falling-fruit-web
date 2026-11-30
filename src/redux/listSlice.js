@@ -62,56 +62,61 @@ const listSlice = createSlice({
       state.shouldFetchNewLocations = true
     },
   },
-  extraReducers: {
-    [fetchListLocations.pending]: (state) => {
-      state.shouldFetchNewLocations = false
-      state.isLoading = true
-    },
-    [fetchListLocations.fulfilled]: (state, action) => {
-      const { offset, locations, count } = action.payload
-
-      if (offset > 0) {
-        state.locations.push(...locations)
-      } else {
-        state.locations = locations
-      }
-
-      if (count !== undefined) {
-        state.totalCount = count
-      }
-
-      state.isLoading = false
-      state.shouldFetchNewLocations = false
-      state.fetchError = null
-    },
-    [fetchListLocations.rejected]: (state, action) => {
-      state.isLoading = false
-      state.fetchError = i18next.t('error_message.api.fetch_locations_failed', {
-        message: isNetworkError(action.error)
-          ? i18next.t('error_message.connectivity.you_are_offline')
-          : action.error.message || i18next.t('error_message.unknown_error'),
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchListLocations.pending, (state) => {
+        state.shouldFetchNewLocations = false
+        state.isLoading = true
       })
-    },
-    [updateSelection.type]: (state) => {
-      state.shouldFetchNewLocations = true
-    },
-    [updateLastMapView]: (state) => {
-      state.shouldFetchNewLocations = true
-    },
-    [addLocationToList.fulfilled]: (state, action) => {
-      const { location } = action.payload
-      const index = state.locations.findIndex((loc) => loc.id === location.id)
-      if (index !== -1) {
-        state.locations[index].in_list = true
-      }
-    },
-    [removeLocationFromList.fulfilled]: (state, action) => {
-      const { locationId, locationStillInAnyList } = action.payload
-      const index = state.locations.findIndex((loc) => loc.id === locationId)
-      if (index !== -1) {
-        state.locations[index].in_list = locationStillInAnyList
-      }
-    },
+      .addCase(fetchListLocations.fulfilled, (state, action) => {
+        const { offset, locations, count } = action.payload
+
+        if (offset > 0) {
+          state.locations.push(...locations)
+        } else {
+          state.locations = locations
+        }
+
+        if (count !== undefined) {
+          state.totalCount = count
+        }
+
+        state.isLoading = false
+        state.shouldFetchNewLocations = false
+        state.fetchError = null
+      })
+      .addCase(fetchListLocations.rejected, (state, action) => {
+        state.isLoading = false
+        state.fetchError = i18next.t(
+          'error_message.api.fetch_locations_failed',
+          {
+            message: isNetworkError(action.error)
+              ? i18next.t('error_message.connectivity.you_are_offline')
+              : action.error.message ||
+                i18next.t('error_message.unknown_error'),
+          },
+        )
+      })
+      .addCase(updateSelection.type, (state) => {
+        state.shouldFetchNewLocations = true
+      })
+      .addCase(updateLastMapView, (state) => {
+        state.shouldFetchNewLocations = true
+      })
+      .addCase(addLocationToList.fulfilled, (state, action) => {
+        const { location } = action.payload
+        const index = state.locations.findIndex((loc) => loc.id === location.id)
+        if (index !== -1) {
+          state.locations[index].in_list = true
+        }
+      })
+      .addCase(removeLocationFromList.fulfilled, (state, action) => {
+        const { locationId, locationStillInAnyList } = action.payload
+        const index = state.locations.findIndex((loc) => loc.id === locationId)
+        if (index !== -1) {
+          state.locations[index].in_list = locationStillInAnyList
+        }
+      })
   },
 })
 

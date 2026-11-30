@@ -11,41 +11,42 @@ const connectivitySlice = createSlice({
     isOffline: false,
   },
   reducers: {},
-  extraReducers: {
-    [fetchMapLocations.rejected]: (state, action) => {
-      if (isNetworkError(action.error)) {
-        state.isOffline = true
-      }
-    },
-    [fetchMapClusters.rejected]: (state, action) => {
-      if (isNetworkError(action.error)) {
-        state.isOffline = true
-      }
-    },
-    [fetchListLocations.rejected]: (state, action) => {
-      if (isNetworkError(action.error)) {
-        state.isOffline = true
-      }
-    },
-    [fetchFilterCounts.rejected]: (state, action) => {
-      if (isNetworkError(action.error)) {
-        state.isOffline = true
-      }
-    },
-    [fetchMapLocations.fulfilled]: (state) => {
-      state.isOffline = false
-    },
-    [fetchMapClusters.fulfilled]: (state) => {
-      state.isOffline = false
-    },
-    [fetchListLocations.fulfilled]: (state) => {
-      state.isOffline = false
-    },
-    [fetchFilterCounts.fulfilled]: (state, action) => {
-      if (action.payload.isFromApiSource) {
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchMapLocations.rejected, (state, action) => {
+        if (isNetworkError(action.error)) {
+          state.isOffline = true
+        }
+      })
+      .addCase(fetchMapClusters.rejected, (state, action) => {
+        if (isNetworkError(action.error)) {
+          state.isOffline = true
+        }
+      })
+      .addCase(fetchListLocations.rejected, (state, action) => {
+        if (isNetworkError(action.error)) {
+          state.isOffline = true
+        }
+      })
+      .addCase(fetchFilterCounts.rejected, (state, action) => {
+        if (isNetworkError(action.error)) {
+          state.isOffline = true
+        }
+      })
+      .addCase(fetchMapLocations.fulfilled, (state) => {
         state.isOffline = false
-      }
-    },
+      })
+      .addCase(fetchMapClusters.fulfilled, (state) => {
+        state.isOffline = false
+      })
+      .addCase(fetchListLocations.fulfilled, (state) => {
+        state.isOffline = false
+      })
+      .addCase(fetchFilterCounts.fulfilled, (state, action) => {
+        if (action.payload.isFromApiSource) {
+          state.isOffline = false
+        }
+      })
   },
 })
 
