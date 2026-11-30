@@ -46,8 +46,8 @@ const registerOsmTileTypes = (map, maps) => {
         const { x, y, z } = getTileCoordinates(coord, zoom)
         if (y !== null) {
           var url = `https://tiles.stadiamaps.com/tiles/stamen_toner-lite/${z}/${x}/${y}.png`
-          if (process.env.REACT_APP_STADIA_MAPS_API_KEY) {
-            url += `?api_key=${process.env.REACT_APP_STADIA_MAPS_API_KEY}`
+          if (import.meta.env.REACT_APP_STADIA_MAPS_API_KEY) {
+            url += `?api_key=${import.meta.env.REACT_APP_STADIA_MAPS_API_KEY}`
           }
           return url
         }

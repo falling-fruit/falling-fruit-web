@@ -5,9 +5,9 @@ import { paths } from './apiSchema'
 import persistentStore from './persistentStore'
 
 const instance = create({
-  baseURL: process.env.REACT_APP_API_URL,
+  baseURL: import.meta.env.REACT_APP_API_URL,
   params: {
-    api_key: process.env.REACT_APP_API_KEY,
+    api_key: import.meta.env.REACT_APP_API_KEY,
   },
   paramsSerializer: {
     serialize: (params: Record<string, unknown>) => {

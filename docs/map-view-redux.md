@@ -11,7 +11,7 @@
 
 ## Relevant Files
 
-- [`components/map/MapPage.js`](https://github.com/falling-fruit/falling-fruit-web/blob/main/src/components/map/MapPage.js)
+- [`components/map/MapPage.jsx`](https://github.com/falling-fruit/falling-fruit-web/blob/main/src/components/map/MapPage.jsx)
   - Connects to the Redux store and populates `Map` with location and cluster data.
 - [`redux/mapSlice.js`](https://github.com/falling-fruit/falling-fruit-web/blob/main/src/redux/mapSlice.js)
   - Actions and reducers for changing internal view state of the map.

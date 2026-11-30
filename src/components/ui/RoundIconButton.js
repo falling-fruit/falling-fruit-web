@@ -1,4 +1,4 @@
-import styled from 'styled-components/macro'
+import styled from 'styled-components'
 
 import IconButton from './IconButton'
 import { OVERLAY_BACKGROUND } from './SquareIconButton'

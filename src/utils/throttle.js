@@ -25,4 +25,4 @@ function throttle(function_, wait) {
   }
 }
 
-module.exports = throttle
+export default throttle

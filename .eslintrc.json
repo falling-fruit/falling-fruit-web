@@ -34,7 +34,8 @@
     "simple-import-sort/exports": "error",
     "import/first": "error",
     "import/newline-after-import": "error",
-    "sort-imports": "off"
+    "sort-imports": "off",
+    "import/no-unresolved": ["error", { "ignore": ["\\?react$"] }]
   },
   "ignorePatterns": ["apiSchema.ts"]
 }

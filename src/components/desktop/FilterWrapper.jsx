@@ -1,0 +1,45 @@
+import { useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import styled from 'styled-components'
+
+import { fetchFilterCounts } from '../../redux/filterSlice'
+import Filter from '../filter/Filter'
+
+const StyledFilter = styled.div`
+  box-sizing: border-box;
+
+  width: 100%;
+  > *:nth-child(1) {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  background-color: ${({ theme }) => theme.background};
+  padding-inline: 0.75em;
+  padding-block: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+`
+
+const FilterWrapper = () => {
+  const { typesAccess } = useSelector((state) => state.type)
+  const { lastMapView } = useSelector((state) => state.viewport)
+  const dispatch = useDispatch()
+
+  const countsAvailable = !(typesAccess.isNull || lastMapView === null)
+
+  useEffect(() => {
+    if (countsAvailable) {
+      dispatch(fetchFilterCounts())
+    }
+  }, [dispatch, countsAvailable])
+
+  return (
+    <StyledFilter>
+      <Filter />
+    </StyledFilter>
+  )
+}
+
+export default FilterWrapper
