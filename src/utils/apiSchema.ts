@@ -471,7 +471,7 @@ export interface paths {
     };
   };
   "/types/{id}": {
-    /** Admins also receive `notes`. */
+    /** Admins also receive `notes` and `edibility`. */
     get: {
       parameters: {
         path: {
@@ -945,8 +945,6 @@ export interface components {
       common_names?: { [key: string]: string[] };
       /**Categories associated with the type */
       categories?: string[];
-      /** Edibility information. */
-      edibility?: string | null;
     };
     /** Type properties that can be submitted. At least one name (in `common_names.en` or `scientific_names`) is required. */
     SubmitType: components["schemas"]["BaseType"] & {
@@ -961,6 +959,13 @@ export interface components {
       };
       /** Submission notes. */
       notes?: string | null;
+      /**
+       * Type edibility.
+       * - 1: Include.
+       * - 2: Maybe include.
+       * - -1: Not worth it (or toxic).
+       */
+      edibility?: "1" | "2" | "-1" | null;
     };
     /** All Type properties. */
     Type: components["schemas"]["IdField"] &
@@ -977,8 +982,15 @@ export interface components {
          */
         urls: { [key: string]: string };
       };
-    /** All Type properties, and `notes` (only included for admins). */
+    /** All Type properties, and `notes` and `edibility` (only included for admins). */
     AdminType: components["schemas"]["Type"] & {
+      /**
+       * Type edibility.
+       * - 1: Include.
+       * - 2: Maybe include.
+       * - -1: Not worth it (or toxic).
+       */
+      edibility?: string | null;
       /** Submission notes. Only included for admins. */
       notes?: string | null;
     };

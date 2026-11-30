@@ -37,9 +37,9 @@ export const CATEGORY_OPTIONS = [
 ]
 
 export const EDIBILITY_OPTIONS = [
-  { value: 'Include', label: 'Include' },
-  { value: 'Maybe include', label: 'Maybe include' },
-  { value: 'Not worth it (or toxic)', label: 'Not worth it (or toxic)' },
+  { value: '1', label: 'Include' },
+  { value: '2', label: 'Maybe include' },
+  { value: '-1', label: 'Not worth it (or toxic)' },
 ]
 
 export const typeStrings = {
