@@ -13,8 +13,8 @@ import { formatISOString } from '../entry/textFormatters'
 
 interface CityCount {
   city: string
-  state: string
-  country: string
+  state?: string | null
+  country?: string | null
   count: number
   filteredCount?: number
   value: string
@@ -45,15 +45,15 @@ interface LocationTypes {
 }
 
 interface Place {
-  city: string
-  state: string
-  country: string
+  city?: string | null
+  state?: string | null
+  country?: string | null
   coordinatesGrid: string
 }
 
 interface ActivityGroup {
-  author: string
-  userId: number
+  author?: string | null
+  userId?: number | null
   place: Place
   date: string
   added: LocationTypes[]
@@ -379,7 +379,7 @@ class ActivityDiary {
               activity.place.city,
               activity.place.state,
               activity.place.country,
-            ].filter(Boolean)
+            ].filter((s): s is string => !!s)
 
             cityCountMap[key] = {
               city: activity.place.city,

@@ -91,6 +91,7 @@
     "eslint-plugin-simple-import-sort": "^7.0.0",
     "husky": "^4.3.8",
     "lint-staged": "^10.5.3",
+    "openapi-typescript": "5.4.2",
     "postcss": "^8.1.0",
     "postcss-normalize": "^13.0.1",
     "prettier": "^3.4.1",
@@ -113,6 +114,7 @@
     "test": "craco test",
     "eject": "react-scripts eject",
     "genData": "node scripts/data.js https://opensheet.elk.sh/1GSB07pn7RMbZbFwv85CextwGzUTTGE2ZJZxn0XxvoEg src/constants/data",
+    "genApiSchema": "openapi-typescript \"${API_SCHEMA:-https://raw.githubusercontent.com/falling-fruit/api/main/docs/openapi.yml}\" --output src/utils/apiSchema.ts",
     "genAssets": "npx @capacitor/assets generate --ios --android && cd public && npx @capacitor/assets generate --pwa --pwaManifestPath manifest.webmanifest --assetPath ../assets && replace-in-file '/\\.\\.\\/icons\\//g' 'icons/' manifest.webmanifest && replace-in-file '/\"image\\/png\"/g' '\"image/webp\"' manifest.webmanifest"
   },
   "browserslist": {

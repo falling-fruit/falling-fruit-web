@@ -156,7 +156,7 @@ const getLists = (
   params?: paths['/locations/lists']['get']['parameters']['query'],
 ) => instance.get('/locations/lists', { params })
 
-export const getListsWithLocations = () => getLists({ embed: 'locations' })
+export const getListsWithLocations = () => getLists({ embed: ['locations'] })
 
 export const addList = (
   data: paths['/locations/lists']['post']['requestBody']['content']['application/json'],
