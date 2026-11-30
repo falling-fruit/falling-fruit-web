@@ -3,12 +3,13 @@ import 'react-toastify/dist/ReactToastify.css'
 import { App as CapacitorApp } from '@capacitor/app'
 import { Capacitor } from '@capacitor/core'
 import { SplashScreen } from '@capacitor/splash-screen'
+import isPropValid from '@emotion/is-prop-valid'
 import { useEffect } from 'react'
 import { Helmet } from 'react-helmet'
 import { useTranslation } from 'react-i18next'
 import { Provider } from 'react-redux'
 import { Route, Switch, useHistory } from 'react-router-dom'
-import { ThemeProvider } from 'styled-components'
+import { StyleSheetManager, ThemeProvider } from 'styled-components'
 
 import { store } from '../../redux/store'
 import { ConnectedBreakpoint, useIsDesktop } from '../../utils/useBreakpoint'
@@ -28,13 +29,19 @@ const Layout = () => {
   return layout
 }
 
+const shouldForwardProp = (propName, target) =>
+  typeof target === 'string' ? isPropValid(propName) : true
+
 const AppContent = () => {
   const isDesktop = useIsDesktop()
   const { i18n } = useTranslation()
   const isRTL = i18n.dir() === 'rtl'
 
   return (
-    <>
+    <StyleSheetManager
+      shouldForwardProp={shouldForwardProp}
+      enableVendorPrefixes
+    >
       <Helmet defaultTitle="Falling Fruit" titleTemplate="%s | Falling Fruit" />
       <Auth />
       <Toast
@@ -57,7 +64,7 @@ const AppContent = () => {
         <GlobalStyle />
         <ConnectedBreakpoint />
       </ThemeProvider>
-    </>
+    </StyleSheetManager>
   )
 }
 

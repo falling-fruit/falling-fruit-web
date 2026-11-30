@@ -25,7 +25,7 @@ const IndicatorAccordionButton = styled(AccordionButton)`
   text-align: left;
   font-family: ${({ theme }) => theme.fonts};
 
-  :focus {
+  &:focus {
     outline: none;
   }
 `

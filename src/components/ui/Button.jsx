@@ -25,14 +25,14 @@ const StyledButton = styled(ResetButton)`
   ${({ isDesktop, secondary }) =>
     isDesktop &&
     `
-    :hover:enabled {
+    &:hover:enabled {
       background: ${secondary ? theme.orange : darken(0.1, theme.orange)};
       border-color: ${secondary ? theme.orange : darken(0.1, theme.orange)};
       color: ${theme.background};
     }
   `}
 
-  :disabled {
+  &:disabled {
     opacity: 0.6;
   }
 

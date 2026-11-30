@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
+import { createAsyncThunk, createSelector, createSlice } from '@reduxjs/toolkit'
 import i18next from 'i18next'
 import { toast } from 'react-toastify'
 
@@ -380,8 +380,10 @@ const locationSlice = createSlice({
   },
 })
 
-export const selectReviewsWithPhotos = (state) =>
-  state.location.reviews.filter((review) => review.photos.length > 0)
+export const selectReviewsWithPhotos = createSelector(
+  (state) => state.location.reviews,
+  (reviews) => reviews.filter((review) => review.photos.length > 0),
+)
 
 export const {
   initNewLocation,

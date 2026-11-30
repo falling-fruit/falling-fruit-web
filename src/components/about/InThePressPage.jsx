@@ -16,7 +16,7 @@ const TimelineSection = styled.section`
     display: flex;
     align-items: start;
 
-    :not(:last-of-type) {
+    &:not(:last-of-type) {
       margin-block-end: 2em;
     }
 

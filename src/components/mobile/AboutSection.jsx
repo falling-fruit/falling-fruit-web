@@ -9,7 +9,7 @@ const StyledListEntry = styled(ListEntry)`
   width: 100%;
   padding: 0px;
 
-  :not(:last-child) {
+  &:not(:last-child) {
     margin-block-end: 7px;
   }
 `

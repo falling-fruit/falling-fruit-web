@@ -107,7 +107,7 @@ const MenuItem = styled(NavLink)`
     background-color: ${({ theme }) => theme.navBackground};
     color: ${({ theme }) => theme.orange};
 
-    ::before {
+    &::before {
       content: '';
       width: 100%;
       position: absolute;
@@ -185,7 +185,7 @@ const StyledDropdown = styled(Dropdown)`
       color: ${({ theme }) => theme.orange};
       background-color: ${({ theme }) => theme.navBackground};
 
-      ::before {
+      &::before {
         content: '';
         width: 100%;
         position: absolute;

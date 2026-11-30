@@ -75,6 +75,7 @@ export default [
 
       'import/first': 'error',
       'import/newline-after-import': 'error',
+      'import/no-named-as-default': 'off',
       'import/no-unresolved': ['error', { ignore: ['\\?react$'] }],
 
       'react/destructuring-assignment': ['error', 'always'],

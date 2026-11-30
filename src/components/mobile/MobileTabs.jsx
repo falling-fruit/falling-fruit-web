@@ -70,7 +70,7 @@ const PageTabs = styled(Tabs)`
 
       border-block-end: none;
 
-      :focus {
+      &:focus {
         outline: none;
       }
 

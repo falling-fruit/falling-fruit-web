@@ -2,11 +2,11 @@ import { transparentize } from 'polished'
 import { useEffect, useRef, useState } from 'react'
 import Select, { createFilter } from 'react-select'
 import Creatable from 'react-select/creatable'
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 
 import { validatedColor } from './GlobalStyle'
 
-const SelectParent = styled.div`
+const selectStyles = css`
   font-size: 1rem;
 
   .select__clear-indicator {
@@ -72,7 +72,7 @@ const SelectParent = styled.div`
       margin-block-end: -1px;
       color: ${({ theme }) => theme.secondaryText};
 
-      :hover {
+      &:hover {
         color: ${({ theme }) => theme.red};
         background-color: ${({ theme }) => transparentize(0.8, theme.red)};
       }
@@ -90,8 +90,12 @@ const SelectParent = styled.div`
     align-items: center;
   }
 `
-const StyledSelect = SelectParent.withComponent(Select)
-const StyledCreatableSelect = SelectParent.withComponent(Creatable)
+const StyledSelect = styled(Select)`
+  ${selectStyles}
+`
+const StyledCreatableSelect = styled(Creatable)`
+  ${selectStyles}
+`
 
 const INITIAL_VISIBLE_COUNT = 100
 const INCREMENT = 100
