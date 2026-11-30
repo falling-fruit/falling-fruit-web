@@ -74,7 +74,7 @@
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
     "@dotenvx/dotenvx": "^1.66.0",
-    "@hack4impact-uiuc/eslint-plugin": "^2.0.10",
+    "@eslint/js": "9.39.5",
     "@types/node": "^24.10.1",
     "@types/react": "17.0.1",
     "@types/react-router-dom": "^5.3.3",
@@ -82,21 +82,27 @@
     "@types/styled-components": "^5.1.26",
     "@vitejs/plugin-react": "6.3.0",
     "dotenv": "^17.4.2",
-    "eslint": "^7.2.0",
-    "eslint-plugin-simple-import-sort": "^7.0.0",
-    "husky": "^4.3.8",
-    "lint-staged": "^10.5.3",
+    "eslint": "9.39.5",
+    "eslint-plugin-import": "2.32.0",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-simple-import-sort": "14.0.0",
+    "globals": "17.14.0",
+    "husky": "9.1.7",
+    "lint-staged": "16.4.0",
     "openapi-typescript": "5.4.2",
     "prettier": "^3.4.1",
     "replace-in-file": "^8.4.0",
     "serve": "^14.2.6",
+    "typescript-eslint": "8.74.0",
     "vite": "8.4.0",
     "vite-plugin-svgr": "5.2.0"
   },
   "scripts": {
     "start": "vite",
     "lint": "yarn lint:check --fix",
-    "lint:check": "eslint src --ext js,jsx,ts,tsx",
+    "lint:check": "eslint src",
     "format": "yarn format:output --write",
     "format:check": "yarn format:output --check",
     "format:output": "prettier \"./src/**/*.{js,jsx,ts,tsx,css,scss,json,md}\" \"./public/**/*.{js,jsx,ts,tsx,css,scss,json,md}\"",
@@ -110,17 +116,13 @@
     "genData": "node scripts/data.js https://opensheet.elk.sh/1GSB07pn7RMbZbFwv85CextwGzUTTGE2ZJZxn0XxvoEg src/constants/data",
     "genApiSchema": "openapi-typescript \"${API_SCHEMA:-https://raw.githubusercontent.com/falling-fruit/api/main/docs/openapi.yml}\" --output src/utils/apiSchema.ts",
     "genAssets": "npx @capacitor/assets generate --ios --android && cd public && npx @capacitor/assets generate --pwa --pwaManifestPath manifest.webmanifest --assetPath ../assets && replace-in-file '/\\.\\.\\/icons\\//g' 'icons/' manifest.webmanifest && replace-in-file '/\"image\\/png\"/g' '\"image/webp\"' manifest.webmanifest",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prepare": "husky"
   },
   "prettier": {
     "trailingComma": "all",
     "singleQuote": true,
     "semi": false
-  },
-  "husky": {
-    "hooks": {
-      "pre-commit": "lint-staged"
-    }
   },
   "lint-staged": {
     "./src/**/*.{js,jsx,ts,tsx,css,scss,json,md}": [
