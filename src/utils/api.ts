@@ -1,13 +1,28 @@
-import axios from 'axios'
+import { create } from 'axios'
 import { matchPath } from 'react-router'
 
 import { paths } from './apiSchema'
 import persistentStore from './persistentStore'
 
-const instance = axios.create({
+const instance = create({
   baseURL: process.env.REACT_APP_API_URL,
   params: {
     api_key: process.env.REACT_APP_API_KEY,
+  },
+  paramsSerializer: {
+    serialize: (params: Record<string, unknown>) => {
+      const searchParams = new URLSearchParams()
+      Object.entries(params).forEach(([key, value]) => {
+        if (value === undefined || value === null) {
+          return
+        }
+        searchParams.append(
+          key,
+          Array.isArray(value) ? value.join(',') : String(value),
+        )
+      })
+      return searchParams.toString()
+    },
   },
 })
 
