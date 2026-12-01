@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-// Replaces use-places-autocomplete, which calls the legacy Places API
-// (AutocompleteService). This uses AutocompleteSuggestion from Places API (New)
-// and returns suggestions in the same shape, so the search UI is unchanged.
+// Fetches place suggestions with AutocompleteSuggestion (Places API (New))
 
 // One session token per search: it is created on the first request and dropped
 // once a place is fetched or the search is reset, so typing plus the selection
@@ -23,7 +21,8 @@ const toSuggestion = (prediction) => ({
 
 export const fetchPlaceGeometry = async (placeId) => {
   const prediction = predictions.get(placeId)
-  // toPlace() keeps the suggestion's session token, which ends the session
+  // A Place made with toPlace() sends the suggestion's session token when its
+  // fields are fetched, which closes that autocomplete session
   const place = prediction
     ? prediction.toPlace()
     : new (getPlacesLibrary().Place)({ id: placeId })
@@ -78,8 +77,8 @@ const usePlacesAutocomplete = ({ debounce = 200 } = {}) => {
     }
   }, [])
 
-  // Same signature as use-places-autocomplete: pass false to set the text
-  // without searching (after a selection, or when restoring the input)
+  // Pass false to set the text without fetching suggestions (after a
+  // selection, or when restoring the input)
   const setValue = useCallback(
     (newValue, shouldFetchData = true) => {
       setValueState(newValue)

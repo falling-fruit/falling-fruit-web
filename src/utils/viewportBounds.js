@@ -64,10 +64,6 @@ const MAX_LATITUDE = 85.0511287798
 
 export const getPlaceBounds = async (description, placeId, lastMapView) => {
   const { viewport, location } = await fetchPlaceGeometry(placeId)
-  if (!viewport) {
-    const view = getZoomedInView(location.lat(), location.lng(), lastMapView)
-    return { ...view, location: { ...view.location, description } }
-  }
 
   const [ne, sw] = [viewport.getNorthEast(), viewport.getSouthWest()]
 
