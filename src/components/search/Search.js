@@ -13,7 +13,6 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import styled from 'styled-components/macro'
-import usePlacesAutocomplete from 'use-places-autocomplete'
 
 import {
   closeFilter,
@@ -24,6 +23,7 @@ import { clearSelectedPlace, selectPlace } from '../../redux/placeSlice'
 import { closeShare, openShare } from '../../redux/shareSlice'
 import { useAppHistory } from '../../utils/useAppHistory'
 import { useIsDesktop } from '../../utils/useBreakpoint'
+import usePlacesAutocomplete from '../../utils/usePlacesAutocomplete'
 import { getPlaceBounds, getZoomedInView } from '../../utils/viewportBounds'
 import FilterIconButton from '../filter/FilterIconButton'
 import TrackLocationButton from '../map/TrackLocationButton'
