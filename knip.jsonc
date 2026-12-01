@@ -1,5 +1,7 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  "vite": false,
+  "entry": ["vite.config.mts", "src/index.jsx"],
   "ignoreFiles": [
     // Packaged yarn binary
     ".yarn/releases/yarn-1.22.22.cjs",
