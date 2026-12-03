@@ -1,5 +1,5 @@
 import { Loader } from '@styled-icons/boxicons-regular'
-import styled from 'styled-components/macro'
+import styled from 'styled-components'
 
 const Spinner = styled(Loader)`
   width: 1.75rem;

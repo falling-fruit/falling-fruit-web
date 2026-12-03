@@ -147,93 +147,94 @@ const activitySlice = createSlice({
       state.currentUserActivityIsStale = false
     },
   },
-  extraReducers: {
-    [fetchLocationChangesUser.fulfilled]: (state, action) => {
-      const { user_id: userId } = action.meta.arg
-      state.changesByUser[userId] = action.payload
-    },
-    [fetchLocationChangesInitial.pending]: (state) => {
-      state.recentChanges.isLoading = true
-    },
-    [fetchLocationChangesInitial.fulfilled]: (state, action) => {
-      const { earliest } = action.meta.arg
-      state.recentChanges.data.push(...action.payload)
-      state.recentChanges.fetchedUntilDate = earliest
-      state.recentChanges.isLoading = false
-      state.recentChanges.isStale = false
-    },
-    [fetchLocationChangesInitial.rejected]: (state, action) => {
-      state.recentChanges.isLoading = false
-      toast.error(
-        i18next.t('error_message.api.fetch_location_changes_failed', {
-          message:
-            action.error.message || i18next.t('error_message.unknown_error'),
-        }),
-      )
-    },
-    [fetchLocationChangesMore.pending]: (state) => {
-      state.recentChanges.isLoading = true
-    },
-    [fetchLocationChangesMore.fulfilled]: (state, action) => {
-      const { earliest } = action.meta.arg
-      state.recentChanges.data.push(...action.payload)
-      state.recentChanges.fetchedUntilDate = new Date(
-        Math.min(
-          new Date(state.recentChanges.fetchedUntilDate),
-          new Date(earliest),
-        ),
-      ).toISOString()
-      state.recentChanges.isLoading = false
-      state.recentChanges.isStale = false
-    },
-    [fetchLocationChangesMore.rejected]: (state, action) => {
-      state.recentChanges.isLoading = false
-      toast.error(
-        i18next.t('error_message.api.fetch_location_changes_failed', {
-          message:
-            action.error.message || i18next.t('error_message.unknown_error'),
-        }),
-      )
-    },
-    [fetchLocationChangesLatest.pending]: (state) => {
-      state.recentChanges.isLoadingLatest = true
-    },
-    [fetchLocationChangesLatest.fulfilled]: (state, action) => {
-      state.recentChanges.data.unshift(...action.payload)
-      state.recentChanges.isLoadingLatest = false
-      state.recentChanges.isStale = false
-    },
-    [fetchLocationChangesLatest.rejected]: (state, action) => {
-      state.recentChanges.isLoadingLatest = false
-      toast.error(
-        i18next.t('error_message.api.fetch_location_changes_failed', {
-          message:
-            action.error.message || i18next.t('error_message.unknown_error'),
-        }),
-      )
-    },
-    [addNewLocation.fulfilled]: (state) => {
-      state.currentUserActivityIsStale = true
-    },
-    [editExistingLocation.fulfilled]: (state) => {
-      state.currentUserActivityIsStale = true
-    },
-    [addNewReview.fulfilled]: (state) => {
-      state.currentUserActivityIsStale = true
-    },
-    [editExistingReview.fulfilled]: (state) => {
-      state.currentUserActivityIsStale = true
-    },
-    [deleteLocationReview.fulfilled]: (state) => {
-      state.recentChanges.data = []
-      state.recentChanges.isStale = true
-      state.currentUserActivityIsStale = true
-    },
-    [deleteExistingLocation.fulfilled]: (state) => {
-      state.recentChanges.data = []
-      state.recentChanges.isStale = true
-      state.currentUserActivityIsStale = true
-    },
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchLocationChangesUser.fulfilled, (state, action) => {
+        const { user_id: userId } = action.meta.arg
+        state.changesByUser[userId] = action.payload
+      })
+      .addCase(fetchLocationChangesInitial.pending, (state) => {
+        state.recentChanges.isLoading = true
+      })
+      .addCase(fetchLocationChangesInitial.fulfilled, (state, action) => {
+        const { earliest } = action.meta.arg
+        state.recentChanges.data.push(...action.payload)
+        state.recentChanges.fetchedUntilDate = earliest
+        state.recentChanges.isLoading = false
+        state.recentChanges.isStale = false
+      })
+      .addCase(fetchLocationChangesInitial.rejected, (state, action) => {
+        state.recentChanges.isLoading = false
+        toast.error(
+          i18next.t('error_message.api.fetch_location_changes_failed', {
+            message:
+              action.error.message || i18next.t('error_message.unknown_error'),
+          }),
+        )
+      })
+      .addCase(fetchLocationChangesMore.pending, (state) => {
+        state.recentChanges.isLoading = true
+      })
+      .addCase(fetchLocationChangesMore.fulfilled, (state, action) => {
+        const { earliest } = action.meta.arg
+        state.recentChanges.data.push(...action.payload)
+        state.recentChanges.fetchedUntilDate = new Date(
+          Math.min(
+            new Date(state.recentChanges.fetchedUntilDate),
+            new Date(earliest),
+          ),
+        ).toISOString()
+        state.recentChanges.isLoading = false
+        state.recentChanges.isStale = false
+      })
+      .addCase(fetchLocationChangesMore.rejected, (state, action) => {
+        state.recentChanges.isLoading = false
+        toast.error(
+          i18next.t('error_message.api.fetch_location_changes_failed', {
+            message:
+              action.error.message || i18next.t('error_message.unknown_error'),
+          }),
+        )
+      })
+      .addCase(fetchLocationChangesLatest.pending, (state) => {
+        state.recentChanges.isLoadingLatest = true
+      })
+      .addCase(fetchLocationChangesLatest.fulfilled, (state, action) => {
+        state.recentChanges.data.unshift(...action.payload)
+        state.recentChanges.isLoadingLatest = false
+        state.recentChanges.isStale = false
+      })
+      .addCase(fetchLocationChangesLatest.rejected, (state, action) => {
+        state.recentChanges.isLoadingLatest = false
+        toast.error(
+          i18next.t('error_message.api.fetch_location_changes_failed', {
+            message:
+              action.error.message || i18next.t('error_message.unknown_error'),
+          }),
+        )
+      })
+      .addCase(addNewLocation.fulfilled, (state) => {
+        state.currentUserActivityIsStale = true
+      })
+      .addCase(editExistingLocation.fulfilled, (state) => {
+        state.currentUserActivityIsStale = true
+      })
+      .addCase(addNewReview.fulfilled, (state) => {
+        state.currentUserActivityIsStale = true
+      })
+      .addCase(editExistingReview.fulfilled, (state) => {
+        state.currentUserActivityIsStale = true
+      })
+      .addCase(deleteLocationReview.fulfilled, (state) => {
+        state.recentChanges.data = []
+        state.recentChanges.isStale = true
+        state.currentUserActivityIsStale = true
+      })
+      .addCase(deleteExistingLocation.fulfilled, (state) => {
+        state.recentChanges.data = []
+        state.recentChanges.isStale = true
+        state.currentUserActivityIsStale = true
+      })
   },
 })
 

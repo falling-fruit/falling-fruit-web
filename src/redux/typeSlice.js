@@ -50,29 +50,30 @@ const typeSlice = createSlice({
       state.isAddTypeModalOpen = false
     },
   },
-  extraReducers: {
-    [fetchAndLocalizeTypes.pending]: (state) => {
-      state.isLoading = true
-    },
-    [fetchAndLocalizeTypes.fulfilled]: (state, action) => {
-      state.typesAccess = action.payload.typesAccess
-      state.typeEncoder = action.payload.typeEncoder
-      state.isLoading = false
-    },
-    [addTypeAndUpdate.fulfilled]: (state, action) => {
-      state.typesAccess = action.payload.updatedTypesAccess
-      state.typeEncoder = action.payload.typeEncoder
-      toast.success(i18next.t('success_message.type_added'))
-      state.isAddTypeModalOpen = false
-    },
-    [addTypeAndUpdate.rejected]: (_state, action) => {
-      toast.error(
-        i18next.t('error_message.api.type_add_failed', {
-          message:
-            action.error.message || i18next.t('error_message.unknown_error'),
-        }),
-      )
-    },
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchAndLocalizeTypes.pending, (state) => {
+        state.isLoading = true
+      })
+      .addCase(fetchAndLocalizeTypes.fulfilled, (state, action) => {
+        state.typesAccess = action.payload.typesAccess
+        state.typeEncoder = action.payload.typeEncoder
+        state.isLoading = false
+      })
+      .addCase(addTypeAndUpdate.fulfilled, (state, action) => {
+        state.typesAccess = action.payload.updatedTypesAccess
+        state.typeEncoder = action.payload.typeEncoder
+        toast.success(i18next.t('success_message.type_added'))
+        state.isAddTypeModalOpen = false
+      })
+      .addCase(addTypeAndUpdate.rejected, (_state, action) => {
+        toast.error(
+          i18next.t('error_message.api.type_add_failed', {
+            message:
+              action.error.message || i18next.t('error_message.unknown_error'),
+          }),
+        )
+      })
   },
 })
 

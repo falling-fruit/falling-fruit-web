@@ -1,5 +1,5 @@
 import { StyledIconBase } from '@styled-icons/styled-icon'
-import styled from 'styled-components/macro'
+import styled from 'styled-components'
 
 const CircleIcon = styled.div`
   display: flex;

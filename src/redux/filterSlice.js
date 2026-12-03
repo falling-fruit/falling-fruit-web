@@ -66,47 +66,47 @@ const filterSlice = createSlice({
       state.showOnlyOnMap = action.payload
     },
   },
-  extraReducers: {
-    [fetchFilterCounts.pending]: (state) => {
-      state.isLoading = true
-    },
-    [fetchFilterCounts.fulfilled]: (state, action) => {
-      const { counts } = action.payload
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchFilterCounts.pending, (state) => {
+        state.isLoading = true
+      })
+      .addCase(fetchFilterCounts.fulfilled, (state, action) => {
+        const { counts } = action.payload
 
-      const countsById = {}
-      for (const count of counts) {
-        countsById[count.id] = count.count
-      }
+        const countsById = {}
+        for (const count of counts) {
+          countsById[count.id] = count.count
+        }
 
-      state.countsById = countsById
-      state.isLoading = false
-      state.fetchError = null
-    },
-    [fetchFilterCounts.rejected]: (state, action) => {
-      state.isLoading = false
-      state.fetchError = i18next.t(
-        'error_message.api.fetch_filter_counts_failed',
-        {
-          message: isNetworkError(action.error)
-            ? i18next.t('error_message.connectivity.you_are_offline')
-            : action.error.message || i18next.t('error_message.unknown_error'),
-        },
-      )
-    },
-
-    [updateSelection]: (state, action) => ({
-      ...state,
-      ...action.payload,
-    }),
-
-    [fetchAndLocalizeTypes.fulfilled]: (state, action) => {
-      const { typesAccess } = action.payload
-      if (state.types === null) {
-        state.types = typesAccess
-          .selectableTypesWithCategories('forager', 'freegan')
-          .map((t) => t.id)
-      }
-    },
+        state.countsById = countsById
+        state.isLoading = false
+        state.fetchError = null
+      })
+      .addCase(fetchFilterCounts.rejected, (state, action) => {
+        state.isLoading = false
+        state.fetchError = i18next.t(
+          'error_message.api.fetch_filter_counts_failed',
+          {
+            message: isNetworkError(action.error)
+              ? i18next.t('error_message.connectivity.you_are_offline')
+              : action.error.message ||
+                i18next.t('error_message.unknown_error'),
+          },
+        )
+      })
+      .addCase(updateSelection, (state, action) => ({
+        ...state,
+        ...action.payload,
+      }))
+      .addCase(fetchAndLocalizeTypes.fulfilled, (state, action) => {
+        const { typesAccess } = action.payload
+        if (state.types === null) {
+          state.types = typesAccess
+            .selectableTypesWithCategories('forager', 'freegan')
+            .map((t) => t.id)
+        }
+      })
   },
 })
 

@@ -29,17 +29,18 @@ const reviewSlice = createSlice({
       state.isLoading = false
     },
   },
-  extraReducers: {
-    [fetchReviewData.pending]: (state) => {
-      state.isLoading = true
-    },
-    [fetchReviewData.fulfilled]: (state, action) => {
-      state.isLoading = false
-      state.review = action.payload
-    },
-    [fetchReviewData.rejected]: (state) => {
-      state.isLoading = false
-    },
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchReviewData.pending, (state) => {
+        state.isLoading = true
+      })
+      .addCase(fetchReviewData.fulfilled, (state, action) => {
+        state.isLoading = false
+        state.review = action.payload
+      })
+      .addCase(fetchReviewData.rejected, (state) => {
+        state.isLoading = false
+      })
   },
 })
 

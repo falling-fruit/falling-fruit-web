@@ -65,6 +65,12 @@ To create a production build (in the `build` directory):
 yarn build
 ```
 
+To serve the production build locally:
+
+```sh
+yarn preview
+```
+
 If the build fails due to dependency issues, try starting with a clean install:
 
 ```sh

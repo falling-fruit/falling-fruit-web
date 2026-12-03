@@ -79,117 +79,118 @@ const saveSlice = createSlice({
       state.lastViewedListId = null
     },
   },
-  extraReducers: {
-    [fetchLists.pending]: (state) => {
-      state.isLoading = true
-    },
-    [fetchLists.fulfilled]: (state, action) => {
-      state.isLoading = false
-      state.lists = action.payload.map((list) => ({
-        ...list,
-        locations: list.locations ?? [],
-      }))
-    },
-    [fetchLists.rejected]: (state, action) => {
-      state.isLoading = false
-      toast.error(
-        i18next.t('error_message.api.fetch_location_lists_failed', {
-          message:
-            action.error.message || i18next.t('error_message.unknown_error'),
-        }),
-      )
-    },
-    [addList.pending]: (state) => {
-      state.isAddingNew = true
-    },
-    [addList.fulfilled]: (state, action) => {
-      state.isAddingNew = false
-      state.lists.push({
-        ...action.payload,
-        locations: action.payload.locations ?? [],
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchLists.pending, (state) => {
+        state.isLoading = true
       })
-    },
-    [addList.rejected]: (state, action) => {
-      state.isAddingNew = false
-      toast.error(
-        i18next.t('error_message.api.add_location_list_failed', {
-          message:
-            action.error.message || i18next.t('error_message.unknown_error'),
-        }),
-      )
-    },
-    [removeList.fulfilled]: (state, action) => {
-      state.lists = state.lists.filter((list) => list.id !== action.payload)
-    },
-    [removeList.rejected]: (state, action) => {
-      toast.error(
-        i18next.t('error_message.api.remove_location_list_failed', {
-          message:
-            action.error.message || i18next.t('error_message.unknown_error'),
-        }),
-      )
-    },
-    [renameList.fulfilled]: (state, action) => {
-      const { listId, newName } = action.payload
-      const list = state.lists.find((list) => list.id === listId)
-      if (list) {
-        list.name = newName
-      }
-    },
-    [renameList.rejected]: (state, action) => {
-      toast.error(
-        i18next.t('error_message.api.rename_location_list_failed', {
-          message:
-            action.error.message || i18next.t('error_message.unknown_error'),
-        }),
-      )
-    },
-    [addLocationToList.pending]: (state, action) => {
-      const { listId } = action.meta.arg
-      state.pendingToggles[listId] = true
-    },
-    [addLocationToList.fulfilled]: (state, action) => {
-      const { listId, location } = action.payload
-      delete state.pendingToggles[listId]
-      const listIndex = state.lists.findIndex((list) => list.id === listId)
-      if (listIndex !== -1) {
-        state.lists[listIndex].locations.push(location)
-      }
-    },
-    [addLocationToList.rejected]: (state, action) => {
-      const { listId } = action.meta.arg
-      delete state.pendingToggles[listId]
-      toast.error(
-        i18next.t('error_message.api.add_location_to_list_failed', {
-          message:
-            action.error.message || i18next.t('error_message.unknown_error'),
-        }),
-      )
-    },
-    [removeLocationFromList.pending]: (state, action) => {
-      const { listId } = action.meta.arg
-      state.pendingToggles[listId] = false
-    },
-    [removeLocationFromList.fulfilled]: (state, action) => {
-      const { listId, locationId } = action.payload
-      delete state.pendingToggles[listId]
-      const listIndex = state.lists.findIndex((list) => list.id === listId)
-      if (listIndex !== -1) {
-        state.lists[listIndex].locations = state.lists[
-          listIndex
-        ].locations.filter((l) => l.id !== locationId)
-      }
-    },
-    [removeLocationFromList.rejected]: (state, action) => {
-      const { listId } = action.meta.arg
-      delete state.pendingToggles[listId]
-      toast.error(
-        i18next.t('error_message.api.remove_location_from_list_failed', {
-          message:
-            action.error.message || i18next.t('error_message.unknown_error'),
-        }),
-      )
-    },
+      .addCase(fetchLists.fulfilled, (state, action) => {
+        state.isLoading = false
+        state.lists = action.payload.map((list) => ({
+          ...list,
+          locations: list.locations ?? [],
+        }))
+      })
+      .addCase(fetchLists.rejected, (state, action) => {
+        state.isLoading = false
+        toast.error(
+          i18next.t('error_message.api.fetch_location_lists_failed', {
+            message:
+              action.error.message || i18next.t('error_message.unknown_error'),
+          }),
+        )
+      })
+      .addCase(addList.pending, (state) => {
+        state.isAddingNew = true
+      })
+      .addCase(addList.fulfilled, (state, action) => {
+        state.isAddingNew = false
+        state.lists.push({
+          ...action.payload,
+          locations: action.payload.locations ?? [],
+        })
+      })
+      .addCase(addList.rejected, (state, action) => {
+        state.isAddingNew = false
+        toast.error(
+          i18next.t('error_message.api.add_location_list_failed', {
+            message:
+              action.error.message || i18next.t('error_message.unknown_error'),
+          }),
+        )
+      })
+      .addCase(removeList.fulfilled, (state, action) => {
+        state.lists = state.lists.filter((list) => list.id !== action.payload)
+      })
+      .addCase(removeList.rejected, (state, action) => {
+        toast.error(
+          i18next.t('error_message.api.remove_location_list_failed', {
+            message:
+              action.error.message || i18next.t('error_message.unknown_error'),
+          }),
+        )
+      })
+      .addCase(renameList.fulfilled, (state, action) => {
+        const { listId, newName } = action.payload
+        const list = state.lists.find((list) => list.id === listId)
+        if (list) {
+          list.name = newName
+        }
+      })
+      .addCase(renameList.rejected, (state, action) => {
+        toast.error(
+          i18next.t('error_message.api.rename_location_list_failed', {
+            message:
+              action.error.message || i18next.t('error_message.unknown_error'),
+          }),
+        )
+      })
+      .addCase(addLocationToList.pending, (state, action) => {
+        const { listId } = action.meta.arg
+        state.pendingToggles[listId] = true
+      })
+      .addCase(addLocationToList.fulfilled, (state, action) => {
+        const { listId, location } = action.payload
+        delete state.pendingToggles[listId]
+        const listIndex = state.lists.findIndex((list) => list.id === listId)
+        if (listIndex !== -1) {
+          state.lists[listIndex].locations.push(location)
+        }
+      })
+      .addCase(addLocationToList.rejected, (state, action) => {
+        const { listId } = action.meta.arg
+        delete state.pendingToggles[listId]
+        toast.error(
+          i18next.t('error_message.api.add_location_to_list_failed', {
+            message:
+              action.error.message || i18next.t('error_message.unknown_error'),
+          }),
+        )
+      })
+      .addCase(removeLocationFromList.pending, (state, action) => {
+        const { listId } = action.meta.arg
+        state.pendingToggles[listId] = false
+      })
+      .addCase(removeLocationFromList.fulfilled, (state, action) => {
+        const { listId, locationId } = action.payload
+        delete state.pendingToggles[listId]
+        const listIndex = state.lists.findIndex((list) => list.id === listId)
+        if (listIndex !== -1) {
+          state.lists[listIndex].locations = state.lists[
+            listIndex
+          ].locations.filter((l) => l.id !== locationId)
+        }
+      })
+      .addCase(removeLocationFromList.rejected, (state, action) => {
+        const { listId } = action.meta.arg
+        delete state.pendingToggles[listId]
+        toast.error(
+          i18next.t('error_message.api.remove_location_from_list_failed', {
+            message:
+              action.error.message || i18next.t('error_message.unknown_error'),
+          }),
+        )
+      })
   },
 })
 

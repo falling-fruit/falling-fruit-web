@@ -1,7 +1,7 @@
 import '@reach/tabs/styles.css'
 
 import { Tab as ReachTab, TabList as ReachTabList, Tabs } from '@reach/tabs'
-import styled from 'styled-components/macro'
+import styled from 'styled-components'
 
 const VerticalTabs = styled(Tabs)`
   display: flex;

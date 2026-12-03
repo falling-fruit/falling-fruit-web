@@ -1,13 +1,28 @@
-import axios from 'axios'
+import { create } from 'axios'
 import { matchPath } from 'react-router'
 
 import { paths } from './apiSchema'
 import persistentStore from './persistentStore'
 
-const instance = axios.create({
-  baseURL: process.env.REACT_APP_API_URL,
+const instance = create({
+  baseURL: import.meta.env.REACT_APP_API_URL,
   params: {
-    api_key: process.env.REACT_APP_API_KEY,
+    api_key: import.meta.env.REACT_APP_API_KEY,
+  },
+  paramsSerializer: {
+    serialize: (params: Record<string, unknown>) => {
+      const searchParams = new URLSearchParams()
+      Object.entries(params).forEach(([key, value]) => {
+        if (value === undefined || value === null) {
+          return
+        }
+        searchParams.append(
+          key,
+          Array.isArray(value) ? value.join(',') : String(value),
+        )
+      })
+      return searchParams.toString()
+    },
   },
 })
 
@@ -156,7 +171,7 @@ const getLists = (
   params?: paths['/locations/lists']['get']['parameters']['query'],
 ) => instance.get('/locations/lists', { params })
 
-export const getListsWithLocations = () => getLists({ embed: 'locations' })
+export const getListsWithLocations = () => getLists({ embed: ['locations'] })
 
 export const addList = (
   data: paths['/locations/lists']['post']['requestBody']['content']['application/json'],

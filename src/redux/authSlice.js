@@ -62,80 +62,78 @@ const authSlice = createSlice({
       state.user = null
     },
   },
-  extraReducers: {
-    [checkAuth.pending]: (state) => {
-      state.isLoading = true
-    },
-    [checkAuth.fulfilled]: (state, action) => {
-      const [user, _error, hadToken] = action.payload
-      if (user) {
-        state.user = user
-      }
-      state.isLoading = false
-      state.isFirstLoad = !hadToken
-    },
-
-    [login.pending]: (state) => {
-      state.isLoading = true
-    },
-    [login.fulfilled]: (state, action) => {
-      state.user = action.payload
-      state.isLoading = false
-    },
-    [login.rejected]: (state, action) => {
-      toast.error(
-        i18next.t('error_message.auth.signin_failed', {
-          message:
-            action.error.message || i18next.t('error_message.unknown_error'),
-        }),
-        { autoClose: 5000 },
-      )
-      state.isLoading = false
-    },
-
-    [editProfile.pending]: (state) => {
-      state.isLoading = true
-    },
-    [editProfile.fulfilled]: (state, action) => {
-      const { response, isEmailChanged } = action.payload
-      state.user = response
-      state.isLoading = false
-
-      if (isEmailChanged && response.unconfirmed_email) {
-        toast.success(
-          i18next.t('devise.registrations.update_needs_confirmation'),
+  extraReducers: (builder) => {
+    builder
+      .addCase(checkAuth.pending, (state) => {
+        state.isLoading = true
+      })
+      .addCase(checkAuth.fulfilled, (state, action) => {
+        const [user, _error, hadToken] = action.payload
+        if (user) {
+          state.user = user
+        }
+        state.isLoading = false
+        state.isFirstLoad = !hadToken
+      })
+      .addCase(login.pending, (state) => {
+        state.isLoading = true
+      })
+      .addCase(login.fulfilled, (state, action) => {
+        state.user = action.payload
+        state.isLoading = false
+      })
+      .addCase(login.rejected, (state, action) => {
+        toast.error(
+          i18next.t('error_message.auth.signin_failed', {
+            message:
+              action.error.message || i18next.t('error_message.unknown_error'),
+          }),
+          { autoClose: 5000 },
         )
-      } else {
-        toast.success(i18next.t('devise.registrations.updated'))
-      }
-    },
-    [editProfile.rejected]: (state, action) => {
-      toast.error(
-        i18next.t('error_message.auth.profile_update_failed', {
-          message:
-            action.error.message || i18next.t('error_message.unknown_error'),
-        }),
-      )
-      state.isLoading = false
-    },
+        state.isLoading = false
+      })
+      .addCase(editProfile.pending, (state) => {
+        state.isLoading = true
+      })
+      .addCase(editProfile.fulfilled, (state, action) => {
+        const { response, isEmailChanged } = action.payload
+        state.user = response
+        state.isLoading = false
 
-    [deleteAccount.pending]: (state) => {
-      state.isLoading = true
-    },
-    [deleteAccount.fulfilled]: (state) => {
-      state.user = null
-      toast.success(i18next.t('success_message.account_deleted'))
-      state.isLoading = false
-    },
-    [deleteAccount.rejected]: (state, action) => {
-      toast.error(
-        i18next.t('error_message.auth.delete_account_failed', {
-          message:
-            action.error.message || i18next.t('error_message.unknown_error'),
-        }),
-      )
-      state.isLoading = false
-    },
+        if (isEmailChanged && response.unconfirmed_email) {
+          toast.success(
+            i18next.t('devise.registrations.update_needs_confirmation'),
+          )
+        } else {
+          toast.success(i18next.t('devise.registrations.updated'))
+        }
+      })
+      .addCase(editProfile.rejected, (state, action) => {
+        toast.error(
+          i18next.t('error_message.auth.profile_update_failed', {
+            message:
+              action.error.message || i18next.t('error_message.unknown_error'),
+          }),
+        )
+        state.isLoading = false
+      })
+      .addCase(deleteAccount.pending, (state) => {
+        state.isLoading = true
+      })
+      .addCase(deleteAccount.fulfilled, (state) => {
+        state.user = null
+        toast.success(i18next.t('success_message.account_deleted'))
+        state.isLoading = false
+      })
+      .addCase(deleteAccount.rejected, (state, action) => {
+        toast.error(
+          i18next.t('error_message.auth.delete_account_failed', {
+            message:
+              action.error.message || i18next.t('error_message.unknown_error'),
+          }),
+        )
+        state.isLoading = false
+      })
   },
 })
 

@@ -28,8 +28,8 @@ const viewportSlice = createSlice({
       }
     },
   },
-  extraReducers: {
-    [selectPlace]: (state, action) => {
+  extraReducers: (builder) => {
+    builder.addCase(selectPlace, (state, action) => {
       const view = {
         height: state.lastMapView?.height,
         width: state.lastMapView?.width,
@@ -41,7 +41,7 @@ const viewportSlice = createSlice({
       } catch (error) {
         toast.error(error?.message ?? error)
       }
-    },
+    })
   },
 })
 

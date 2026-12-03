@@ -96,50 +96,51 @@ const geolocationSlice = createSlice({
       }
     },
   },
-  extraReducers: {
-    [updateLastMapView]: (state, action) => {
-      if (!state.geolocation || state.geolocation.loading) {
-        // Still loading - do nothing
-      } else if (
-        state.geolocationState === GeolocationState.FAILED ||
-        state.geolocationState === GeolocationState.DENIED ||
-        state.geolocationState === GeolocationState.INITIAL
-      ) {
-        // Error/terminal states - do not change state on map pan
-      } else if (state.geolocationState === GeolocationState.CENTERING) {
-        // The view changed because we centered on the geolocation dot - update state
-        state.geolocationState = GeolocationState.TRACKING
-      } else {
-        const {
-          center: { lat, lng },
-        } = action.payload
+  extraReducers: (builder) => {
+    builder
+      .addCase(updateLastMapView, (state, action) => {
+        if (!state.geolocation || state.geolocation.loading) {
+          // Still loading - do nothing
+        } else if (
+          state.geolocationState === GeolocationState.FAILED ||
+          state.geolocationState === GeolocationState.DENIED ||
+          state.geolocationState === GeolocationState.INITIAL
+        ) {
+          // Error/terminal states - do not change state on map pan
+        } else if (state.geolocationState === GeolocationState.CENTERING) {
+          // The view changed because we centered on the geolocation dot - update state
+          state.geolocationState = GeolocationState.TRACKING
+        } else {
+          const {
+            center: { lat, lng },
+          } = action.payload
 
-        const referencePoint = state.centerPoint || {
-          lat: state.geolocation.latitude,
-          lng: state.geolocation.longitude,
+          const referencePoint = state.centerPoint || {
+            lat: state.geolocation.latitude,
+            lng: state.geolocation.longitude,
+          }
+
+          // We allow zoom in/out or a tiny movement but panning the map should disable the centering
+          const distanceMeters = distanceInMeters(
+            referencePoint.lat,
+            referencePoint.lng,
+            lat,
+            lng,
+          )
+          if (distanceMeters > 1) {
+            state.geolocationState = GeolocationState.DOT_ON
+          }
         }
-
-        // We allow zoom in/out or a tiny movement but panning the map should disable the centering
-        const distanceMeters = distanceInMeters(
-          referencePoint.lat,
-          referencePoint.lng,
-          lat,
-          lng,
-        )
-        if (distanceMeters > 1) {
+      })
+      .addCase(clearLocation, (state) => {
+        if (
+          state.geolocation &&
+          !state.geolocation.loading &&
+          state.geolocationState !== GeolocationState.CENTERING
+        ) {
           state.geolocationState = GeolocationState.DOT_ON
         }
-      }
-    },
-    [clearLocation]: (state) => {
-      if (
-        state.geolocation &&
-        !state.geolocation.loading &&
-        state.geolocationState !== GeolocationState.CENTERING
-      ) {
-        state.geolocationState = GeolocationState.DOT_ON
-      }
-    },
+      })
   },
 })
 
