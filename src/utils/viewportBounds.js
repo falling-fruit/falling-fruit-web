@@ -1,4 +1,4 @@
-import { getGeocode } from 'use-places-autocomplete'
+import { fetchPlaceGeometry } from './usePlacesAutocomplete'
 
 // Add defaults so place search works before map view has been saved
 const getMapViewSize = (lastMapView) => ({
@@ -63,10 +63,7 @@ const EARTH_RADIUS = 6378137
 const MAX_LATITUDE = 85.0511287798
 
 export const getPlaceBounds = async (description, placeId, lastMapView) => {
-  const results = await getGeocode({ placeId })
-  const {
-    geometry: { viewport, location },
-  } = results[0]
+  const { viewport, location } = await fetchPlaceGeometry(placeId)
 
   const [ne, sw] = [viewport.getNorthEast(), viewport.getSouthWest()]
 
