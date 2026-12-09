@@ -241,6 +241,9 @@
       "street_view": "Sokaktan görünüm",
       "street_view_unavailable": "Bu konum yakınında Sokak Görünümü mevcut değil",
       "title": "Genel Bakış"
+    },
+    "protected_lands": {
+      "explanation": "Doğayı korumak için burada toplama kısıtlanmıştır"
     }
   },
   "menu": {

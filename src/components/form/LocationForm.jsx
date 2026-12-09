@@ -23,6 +23,8 @@ import {
 import { useAppHistory } from '../../utils/useAppHistory'
 import { useIsDesktop } from '../../utils/useBreakpoint'
 import { formatMonth } from '../entry/textFormatters'
+import ProtectedLandExplanation from '../protected_lands/ProtectedLandExplanation'
+import { useProtectedLands } from '../protected_lands/useProtectedLands'
 import Button from '../ui/Button'
 import FormButtons from '../ui/FormButtons'
 import IconBesideText from '../ui/IconBesideText'
@@ -63,6 +65,26 @@ const InlineSelects = styled.div`
   display: flex;
   align-items: center;
 `
+
+const ProtectedLandNotice = styled.div`
+  margin-block-start: 0.5em;
+  font-size: 0.875rem;
+  color: ${({ theme }) => theme.tertiaryText};
+`
+
+const ProtectedLandNotices = () => {
+  const { position } = useSelector((state) => state.location)
+  const matches = useProtectedLands(position?.lat, position?.lng)
+
+  return matches.map((land) => (
+    <ProtectedLandNotice key={land.name}>
+      <div>{land.name}</div>
+      <div>
+        <ProtectedLandExplanation regulationsUrls={land.regulationsUrls} />
+      </div>
+    </ProtectedLandNotice>
+  ))
+}
 
 const PositionFieldLink = ({ lat, lng, editingId }) => {
   const { values } = useFormikContext()
@@ -131,6 +153,7 @@ const PositionField = ({ lat, lng, editingId, editable }) => {
       </IconBesideText>
 
       <ErrorMessage name="position" component={ErrorText} />
+      <ProtectedLandNotices />
     </>
   )
 }

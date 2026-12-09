@@ -140,6 +140,21 @@ const GlobalStyle = createGlobalStyle`
     color: #444444;
   }
 
+  .gm-style .gm-style-iw-c {
+    border-radius: 0;
+    font-family: ${({ theme }) => theme.fonts};
+  }
+
+  .gm-style .protected-land-info {
+    font-size: 1rem;
+    color: ${({ theme }) => theme.secondaryText};
+  }
+
+  .gm-style .protected-land-info a {
+    color: ${({ theme }) => theme.orange};
+    text-decoration: underline;
+  }
+
   .gm-style div:has(> .gmnoprint) {
     align-items: flex-end;
   }

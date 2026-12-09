@@ -13,6 +13,7 @@ import ConnectMap from './ConnectMap'
 import ConnectNewLocation from './ConnectNewLocation'
 import ConnectOverscroll from './ConnectOverscroll'
 import ConnectPath from './ConnectPath'
+import ConnectProtectedLands from './ConnectProtectedLands'
 import ConnectReview from './ConnectReview'
 import ConnectRootHeight from './ConnectRootHeight'
 import ConnectShare from './ConnectShare'
@@ -195,6 +196,19 @@ const connectRoutes = [
     ]}
   >
     <ConnectTypes />
+  </Route>,
+  /*
+   * ConnectProtectedLands
+   * why: the map outlines, the entry hints and the location form need the protected lands data
+   *
+   * actions:
+   * - fetch the data file once
+   */
+  <Route
+    key="connect-protected-lands"
+    path={['/map', '/settings', '/locations', '/reviews']}
+  >
+    <ConnectProtectedLands />
   </Route>,
   /*
    * DisconnectLocation

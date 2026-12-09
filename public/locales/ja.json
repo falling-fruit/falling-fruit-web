@@ -241,6 +241,9 @@
       "street_view": "ストリートビュー",
       "street_view_unavailable": "この場所の近くにストリートビューはありません",
       "title": "概要"
+    },
+    "protected_lands": {
+      "explanation": "自然を守るため、ここでの採集は制限されています"
     }
   },
   "menu": {

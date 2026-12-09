@@ -35,5 +35,6 @@ venv/
 scripts/__pycache__
 scripts/lib/__pycache__
 scripts/env
+scripts/.protected_lands_cache
 
 

@@ -241,6 +241,9 @@
       "street_view": "Вид з вулиці",
       "street_view_unavailable": "Street View недоступний поблизу цієї локації",
       "title": "Огляд"
+    },
+    "protected_lands": {
+      "explanation": "Збір тут обмежено для захисту природи"
     }
   },
   "menu": {

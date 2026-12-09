@@ -241,6 +241,9 @@
       "street_view": "Vue depuis la rue",
       "street_view_unavailable": "Street View n'est pas disponible à proximité de ce site",
       "title": "Aperçu"
+    },
+    "protected_lands": {
+      "explanation": "La cueillette est restreinte ici pour protéger la nature"
     }
   },
   "menu": {

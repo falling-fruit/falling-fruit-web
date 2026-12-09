@@ -26,6 +26,7 @@ import LocationMarkers from './LocationMarkers'
 import PanoramaEvents from './PanoramaEvents'
 import PinMarkers from './PinMarkers'
 import Place from './Place'
+import ProtectedLandOutlines from './ProtectedLandOutlines'
 import TrackLocationButton from './TrackLocationButton'
 import useCreateGoogleMap from './useCreateGoogleMap'
 
@@ -661,6 +662,10 @@ const MapPage = ({ isDesktop }) => {
                 label={place.location.description}
               />
             )}
+          <ProtectedLandOutlines
+            googleMap={googleMap}
+            getGoogleMaps={getGoogleMaps}
+          />
           <ClusterMarkers
             clusters={allClusters}
             googleMap={googleMap}

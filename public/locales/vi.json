@@ -241,6 +241,9 @@
       "street_view": "Xem từ đường phố",
       "street_view_unavailable": "Street View không khả dụng gần vị trí này",
       "title": "Tổng quan"
+    },
+    "protected_lands": {
+      "explanation": "Việc hái lượm bị hạn chế ở đây để bảo vệ thiên nhiên"
     }
   },
   "menu": {

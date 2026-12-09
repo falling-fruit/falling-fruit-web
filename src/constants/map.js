@@ -12,6 +12,8 @@ export const MIN_LOCATION_ZOOM = 18
 
 export const MIN_ZOOM = 1
 
+export const MIN_PROTECTED_LANDS_ZOOM = 10
+
 /**
  * Default zoom level when navigating to a geolocation on the map
  * @constant {number}
