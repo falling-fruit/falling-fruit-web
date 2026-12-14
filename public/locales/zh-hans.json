@@ -241,6 +241,9 @@
       "street_view": "街道视图",
       "street_view_unavailable": "此地点附近暂无街景视图",
       "title": "概览"
+    },
+    "protected_lands": {
+      "explanation": "为保护自然，此处限制采集"
     }
   },
   "menu": {

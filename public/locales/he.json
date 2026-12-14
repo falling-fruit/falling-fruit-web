@@ -241,6 +241,9 @@
       "street_view": "תצוגה מהרחוב",
       "street_view_unavailable": "תצוגת רחוב אינה זמינה בקרבת מיקום זה",
       "title": "סקירה"
+    },
+    "protected_lands": {
+      "explanation": "האיסוף מוגבל כאן כדי להגן על הטבע"
     }
   },
   "menu": {

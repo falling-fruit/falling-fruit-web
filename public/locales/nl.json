@@ -241,6 +241,9 @@
       "street_view": "Weergave vanaf de straat",
       "street_view_unavailable": "Street View niet beschikbaar in de buurt van deze locatie",
       "title": "Overzicht"
+    },
+    "protected_lands": {
+      "explanation": "Foerageren is hier beperkt om de natuur te beschermen"
     }
   },
   "menu": {
