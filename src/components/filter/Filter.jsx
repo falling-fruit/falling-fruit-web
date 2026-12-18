@@ -79,7 +79,7 @@ const Filter = () => {
   )
 
   const { typesAccess } = useSelector((state) => state.type)
-  const { tree: selectTree, visibleTypeIds } = useMemo(
+  const { tree: selectTree, visibleSelectableTypeIds } = useMemo(
     () =>
       buildSelectTree(
         typesAccess,
@@ -127,19 +127,21 @@ const Filter = () => {
       </SearchAndSelectContainer>
       <FilterButtons
         onSelectAllClick={() => {
-          const newSelection = [...new Set([...types, ...visibleTypeIds])]
+          const newSelection = [
+            ...new Set([...types, ...visibleSelectableTypeIds]),
+          ]
           dispatch(selectionChanged(newSelection))
         }}
         onDeselectAllClick={() => {
           const remainingSelection = types.filter(
-            (typeId) => !visibleTypeIds.some((t) => t === typeId),
+            (typeId) => !visibleSelectableTypeIds.some((t) => t === typeId),
           )
           dispatch(selectionChanged(remainingSelection))
         }}
-        isSelectAllDisabled={visibleTypeIds.every((typeId) =>
+        isSelectAllDisabled={visibleSelectableTypeIds.every((typeId) =>
           types.includes(typeId),
         )}
-        isDeselectAllDisabled={visibleTypeIds.every(
+        isDeselectAllDisabled={visibleSelectableTypeIds.every(
           (typeId) => !types.includes(typeId),
         )}
       />

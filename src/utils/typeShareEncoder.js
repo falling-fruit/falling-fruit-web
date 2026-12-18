@@ -20,6 +20,9 @@ class TypeShareEncoder {
 
     // Build families for all types with children
     for (const typeId of typesWithChildren) {
+      if (this.typesAccess.getType(typeId)?.isSelectable === false) {
+        continue
+      }
       const familyIds = this.getCompleteFamily(typeId)
       familiesByHeadId[typeId] = familyIds
     }
