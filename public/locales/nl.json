@@ -28,7 +28,6 @@
     "api": {
       "add_location_list_failed": "Toevoegen van locatielijst mislukt: {{message}}",
       "add_location_to_list_failed": "Toevoegen van locatie aan lijst mislukt: {{message}}",
-      "fetch_clusters_failed": "Fout bij ophalen clusters: {{message}}",
       "fetch_filter_counts_failed": "Fout bij ophalen van filtertelling: {{message}}",
       "fetch_import_failed": "Fout bij ophalen van dataset {{id}}: {{message}}",
       "fetch_location_changes_failed": "Ophalen van locatiewijzigingen mislukt: {{message}}",
@@ -189,7 +188,6 @@
       "add_season_end": "Seizoenseinde toevoegen",
       "add_season_start": "Seizoensstart toevoegen",
       "confirm_still_exists": "Bevestig dat het nog bestaat",
-      "hidden_not_on_shared_map": "Verborgen - niet bereikbaar vanaf gedeelde kaart",
       "over_x_years_ago": "Meer dan {{yearsAgo}} jaar geleden",
       "report_comment_placeholder_no_longer_exists": "Bestaat niet meer",
       "report_no_longer_exists": "Meld dat het niet meer bestaat",

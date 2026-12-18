@@ -28,7 +28,6 @@
     "api": {
       "add_location_list_failed": "Thêm danh sách địa điểm thất bại: {{message}}",
       "add_location_to_list_failed": "Thêm địa điểm vào danh sách thất bại: {{message}}",
-      "fetch_clusters_failed": "Lỗi khi tải cụm: {{message}}",
       "fetch_filter_counts_failed": "Lỗi khi tải số lượng bộ lọc: {{message}}",
       "fetch_import_failed": "Lỗi khi tải tập dữ liệu {{id}}: {{message}}",
       "fetch_location_changes_failed": "Không thể tải thay đổi địa điểm: {{message}}",
@@ -189,7 +188,6 @@
       "add_season_end": "Thêm ngày kết thúc mùa",
       "add_season_start": "Thêm ngày bắt đầu mùa",
       "confirm_still_exists": "Xác nhận vẫn tồn tại",
-      "hidden_not_on_shared_map": "Đã ẩn - không thể truy cập từ bản đồ chia sẻ",
       "over_x_years_ago": "Hơn {{yearsAgo}} năm trước",
       "report_comment_placeholder_no_longer_exists": "Không còn tồn tại",
       "report_no_longer_exists": "Báo cáo không còn tồn tại",

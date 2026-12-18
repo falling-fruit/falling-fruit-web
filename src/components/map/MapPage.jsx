@@ -268,15 +268,11 @@ const filterClustersAroundSelectedLocation = (clusters, selectedLocation) =>
 const getVisibleLocations = (
   panoramaReady,
   panoramaLocations,
-  clusters,
   locations,
   selectedLocation,
 ) => {
   if (panoramaReady) {
     return panoramaLocations
-  }
-  if (clusters.length !== 0) {
-    return selectedLocation ? [selectedLocation] : []
   }
   if (selectedLocation) {
     return [...locations, selectedLocation].filter(
@@ -459,7 +455,6 @@ const MapPage = ({ isDesktop }) => {
   const allLocations = getVisibleLocations(
     panoramaReady,
     panoramaLocations,
-    clusters,
     locations,
     selectedLocation,
   )
@@ -493,7 +488,9 @@ const MapPage = ({ isDesktop }) => {
         lat: cluster.lat,
         lng: cluster.lng,
       })
-      googleMap?.setZoom(VISIBLE_CLUSTER_ZOOM_LIMIT + 1)
+      googleMap?.setZoom(
+        Math.max(currentZoom + 1, VISIBLE_CLUSTER_ZOOM_LIMIT + 1),
+      )
     } else {
       const bounds = clusterBounds({
         lat: cluster.lat,

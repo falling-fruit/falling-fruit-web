@@ -28,7 +28,6 @@
     "api": {
       "add_location_list_failed": "Konum listesi eklenemedi: {{message}}",
       "add_location_to_list_failed": "Listeye konum eklenemedi: {{message}}",
-      "fetch_clusters_failed": "Kümeler getirilirken hata oluştu: {{message}}",
       "fetch_filter_counts_failed": "Filtre sayıları alınırken hata: {{message}}",
       "fetch_import_failed": "Veri seti {{id}} alınamadı: {{message}}",
       "fetch_location_changes_failed": "Konum değişikliklerini alma başarısız: {{message}}",
@@ -189,7 +188,6 @@
       "add_season_end": "Sezon sonu ekle",
       "add_season_start": "Sezon başlangıcını ekle",
       "confirm_still_exists": "Hala var olduğunu onayla",
-      "hidden_not_on_shared_map": "Gizli - paylaşılan haritadan erişilemez",
       "over_x_years_ago": "{{yearsAgo}} yıldan fazla önce",
       "report_comment_placeholder_no_longer_exists": "Artık var olmadığını bildir",
       "report_no_longer_exists": "Artık var olmadığını bildir",

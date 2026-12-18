@@ -1084,6 +1084,31 @@ export interface paths {
       };
     };
   };
+  "/map": {
+    /** Returns individual Locations in grid cells that hold few of them and a Cluster for each denser cell, for the grid at the given `zoom`. A cell is shown as Locations if it holds at most 15 of them, otherwise as a Cluster, regardless of `bounds`, so panning never changes how a cell is shown. At zoom 19 and finer only Locations are returned. Cluster counts follow the rules of `/clusters` at coarse zoom levels (Locations with multiple Types are counted once per Type) and count Locations at fine zoom levels. */
+    get: {
+      parameters: {
+        query: {
+          /** The southwest and northeast corners of the bounding box in WGS84 decimal degrees, in the format `swlat,swlng|nelat,nelng`. Latitude must be in the interval [-90, 90] and longitude must be in the interval [-180, 180]. `swlat` must be less than `nelat`, but `swlng` can be larger than `nelng` if the box crosses the line of 180 degrees longitude. */
+          bounds: components["parameters"]["bounds"];
+          /** Whether to include Locations imported from municipal tree inventories. */
+          muni?: components["parameters"]["muni"];
+          /** IDs of Types to include (all by default). */
+          types?: components["parameters"]["types"];
+          /** Grid zoom level, where the world is divided into a 2<sup>zoom</sup> x 2<sup>zoom</sup> grid. */
+          zoom: number;
+        };
+      };
+      responses: {
+        /** Success */
+        200: {
+          content: {
+            "application/json": components["schemas"]["MapPoints"];
+          };
+        };
+      };
+    };
+  };
 }
 
 export interface components {
@@ -1479,6 +1504,12 @@ export interface components {
          */
         type_names?: string[];
       };
+    MapPoints: {
+      /** @description Locations in sparse areas. */
+      locations: (components["schemas"]["ListLocation"] & unknown)[];
+      /** @description Clusters in dense areas. */
+      clusters: (components["schemas"]["Cluster"] & unknown)[];
+    };
     PatchLocation: {
       /**
        * @description Latitude in WGS84 decimal degrees.

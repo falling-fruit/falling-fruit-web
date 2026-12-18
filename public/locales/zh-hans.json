@@ -28,7 +28,6 @@
     "api": {
       "add_location_list_failed": "添加地点列表失败：{{message}}",
       "add_location_to_list_failed": "添加地点到列表失败：{{message}}",
-      "fetch_clusters_failed": "获取集群失败：{{message}}",
       "fetch_filter_counts_failed": "获取筛选计数时出错：{{message}}",
       "fetch_import_failed": "获取数据集 {{id}} 失败：{{message}}",
       "fetch_location_changes_failed": "获取地点变更记录失败：{{message}}",
@@ -189,7 +188,6 @@
       "add_season_end": "添加采摘季结束",
       "add_season_start": "添加采摘季开始",
       "confirm_still_exists": "确认仍然存在",
-      "hidden_not_on_shared_map": "已隐藏 - 无法从共享地图访问",
       "over_x_years_ago": "{{yearsAgo}}年前",
       "report_comment_placeholder_no_longer_exists": "不再存在",
       "report_no_longer_exists": "举报不再存在",

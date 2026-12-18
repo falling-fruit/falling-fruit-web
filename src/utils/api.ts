@@ -32,7 +32,6 @@ instance.interceptors.request.use((config) => {
     '/types/counts',
     '/locations/changes',
     '/reviews/:id',
-    '/clusters',
     '/imports/:id',
     '/imports',
     '/users/:id',
@@ -133,9 +132,9 @@ const refreshUserToken = (refreshToken: string) => {
   return instance.post('/user/token/refresh', formData)
 }
 
-export const getClusters = (
-  params: paths['/clusters']['get']['parameters']['query'],
-) => instance.get('/clusters', { params })
+export const getMapPoints = (
+  params: paths['/map']['get']['parameters']['query'],
+) => instance.get('/map', { params })
 
 export const getLocations = (
   params: paths['/locations']['get']['parameters']['query'],
