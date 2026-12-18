@@ -285,7 +285,7 @@ export class TypesAccess {
   }
 
   asMenuEntries(): TypeSelectMenuEntry[] {
-    return this.localizedTypes.map((t) => t.menuEntry())
+    return this.selectableTypes().map((t) => t.menuEntry())
   }
 
   filter(predicate: (_type: LocalizedType) => boolean): TypesAccess {

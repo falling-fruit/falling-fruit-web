@@ -18,7 +18,7 @@ class SelectTreeBuilder {
   private showOnlyOnMap: boolean
   private searchValue: string
   private selectedTypes: number[]
-  private visibleTypeIds: Set<number>
+  private visibleSelectableTypeIds: Set<number>
 
   constructor(
     typesAccess: TypesAccess,
@@ -32,7 +32,7 @@ class SelectTreeBuilder {
     this.showOnlyOnMap = showOnlyOnMap
     this.searchValue = searchValue.toLowerCase()
     this.selectedTypes = selectedTypes
-    this.visibleTypeIds = new Set()
+    this.visibleSelectableTypeIds = new Set()
   }
 
   buildRenderTree(): RenderTreeNode[] {
@@ -79,8 +79,8 @@ class SelectTreeBuilder {
       return null
     }
 
-    if (!node.isDisabled) {
-      this.visibleTypeIds.add(type.id)
+    if (!node.isDisabled && type.isSelectable) {
+      this.visibleSelectableTypeIds.add(type.id)
     }
 
     node.children = children
@@ -134,14 +134,14 @@ class SelectTreeBuilder {
     return count
   }
 
-  getVisibleTypes(): number[] {
-    return Array.from(this.visibleTypeIds)
+  getVisibleSelectableTypeIds(): number[] {
+    return Array.from(this.visibleSelectableTypeIds)
   }
 }
 
 interface SelectTreeResult {
   tree: RenderTreeNode[]
-  visibleTypeIds: number[]
+  visibleSelectableTypeIds: number[]
 }
 
 function buildSelectTree(
@@ -159,8 +159,8 @@ function buildSelectTree(
     selectedTypes,
   )
   const tree = builder.buildRenderTree()
-  const visibleTypeIds = builder.getVisibleTypes()
-  return { tree, visibleTypeIds }
+  const visibleSelectableTypeIds = builder.getVisibleSelectableTypeIds()
+  return { tree, visibleSelectableTypeIds }
 }
 
 export default buildSelectTree
