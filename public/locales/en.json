@@ -241,6 +241,9 @@
       "street_view": "Street view",
       "street_view_unavailable": "Street View is not available near this location",
       "title": "Overview"
+    },
+    "protected_lands": {
+      "explanation": "Foraging is restricted here to protect nature"
     }
   },
   "menu": {

@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronUp } from '@styled-icons/boxicons-regular'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import { toast } from 'react-toastify'
@@ -12,6 +12,8 @@ import {
 } from '../../../redux/locationSlice'
 import { locationToApiValues } from '../../../utils/form'
 import { useAppHistory } from '../../../utils/useAppHistory'
+import ProtectedLandExplanation from '../../protected_lands/ProtectedLandExplanation'
+import { useProtectedLands } from '../../protected_lands/useProtectedLands'
 import ResetButton from '../../ui/ResetButton'
 import { formatISOString } from '../textFormatters'
 import useLocationPane from '../useLocationPane'
@@ -42,7 +44,7 @@ const OldLabelInline = styled(ResetButton)`
   }
 `
 
-const UnverifiedLabel = styled(OldLabelInline)`
+const HintLabel = styled(OldLabelInline)`
   margin-inline-start: 0;
 `
 
@@ -52,6 +54,11 @@ const ExistenceActionsContainer = styled.div`
   flex-wrap: wrap;
   gap: 1em;
   margin-block: 0.75em;
+`
+
+const ProtectedLandExplanationText = styled.div`
+  margin-block: 0.25em;
+  font-style: italic;
 `
 
 const ReportsList = styled.ul`
@@ -203,7 +210,7 @@ export const UnverifiedHintToggle = ({ expanded, onToggle }) => {
   const { fullyOpenPaneDrawerIfMobile } = useLocationPane()
 
   return (
-    <UnverifiedLabel
+    <HintLabel
       onClick={(e) => {
         e.stopPropagation()
         fullyOpenPaneDrawerIfMobile()
@@ -214,7 +221,7 @@ export const UnverifiedHintToggle = ({ expanded, onToggle }) => {
     >
       {t('locations.hints.unverified_may_be_inaccurate')}
       {expanded ? <ChevronUp size="1em" /> : <ChevronDown size="1em" />}
-    </UnverifiedLabel>
+    </HintLabel>
   )
 }
 
@@ -304,7 +311,7 @@ export const ReportsHintToggle = ({ expanded, onToggle }) => {
   const { fullyOpenPaneDrawerIfMobile } = useLocationPane()
 
   return (
-    <UnverifiedLabel
+    <HintLabel
       onClick={(e) => {
         e.stopPropagation()
         fullyOpenPaneDrawerIfMobile()
@@ -315,7 +322,7 @@ export const ReportsHintToggle = ({ expanded, onToggle }) => {
     >
       {t('locations.hints.reported_pending_review')}
       {expanded ? <ChevronUp size="1em" /> : <ChevronDown size="1em" />}
-    </UnverifiedLabel>
+    </HintLabel>
   )
 }
 
@@ -378,4 +385,39 @@ export const HiddenHintActions = ({ locationData }) => {
       </HintAction>
     </ExistenceActionsContainer>
   )
+}
+
+const ProtectedLandHint = ({ land }) => {
+  const { fullyOpenPaneDrawerIfMobile } = useLocationPane()
+  const [expanded, setExpanded] = useState(false)
+
+  return (
+    <div>
+      <HintLabel
+        onClick={(e) => {
+          e.stopPropagation()
+          fullyOpenPaneDrawerIfMobile()
+          setExpanded((prev) => !prev)
+        }}
+        role="button"
+        aria-expanded={expanded}
+      >
+        {land.name}
+        {expanded ? <ChevronUp size="1em" /> : <ChevronDown size="1em" />}
+      </HintLabel>
+      {expanded && (
+        <ProtectedLandExplanationText>
+          <ProtectedLandExplanation regulationsUrls={land.regulationsUrls} />
+        </ProtectedLandExplanationText>
+      )}
+    </div>
+  )
+}
+
+export const ProtectedLandHints = ({ locationData }) => {
+  const matches = useProtectedLands(locationData.lat, locationData.lng)
+
+  return matches.map((land) => (
+    <ProtectedLandHint key={land.name} land={land} />
+  ))
 }

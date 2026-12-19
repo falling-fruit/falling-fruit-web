@@ -22,6 +22,7 @@ import {
   AddSeasonStartHint,
   AddSeasonStopHint,
   HiddenHintActions,
+  ProtectedLandHints,
   ReportsHintList,
   ReportsHintToggle,
   StaleLocationHintActions,
@@ -334,6 +335,7 @@ const EntryOverview = () => {
       <EntryTitle types={types} locationData={locationData} />
       <TypesHeader types={types} openable={drawerFullyOpen || isDesktop} />
       <Tags locationData={locationData} />
+      <ProtectedLandHints locationData={locationData} />
       {locationData.unverified && (
         <UnverifiedHintToggle
           expanded={unverifiedExpanded}

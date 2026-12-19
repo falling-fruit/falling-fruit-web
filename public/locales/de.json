@@ -241,6 +241,9 @@
       "street_view": "Ansicht von der Straße",
       "street_view_unavailable": "Street View nicht verfügbar in der Nähe dieses Standorts",
       "title": "Übersicht"
+    },
+    "protected_lands": {
+      "explanation": "Das Sammeln ist hier zum Schutz der Natur eingeschränkt"
     }
   },
   "menu": {

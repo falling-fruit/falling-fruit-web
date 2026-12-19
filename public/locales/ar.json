@@ -241,6 +241,9 @@
       "street_view": "عرض من الشارع",
       "street_view_unavailable": "خدمة Street View غير متوفرة بالقرب من هذا الموقع",
       "title": "نظرة عامة"
+    },
+    "protected_lands": {
+      "explanation": "جمع الثمار مقيّد هنا لحماية الطبيعة"
     }
   },
   "menu": {

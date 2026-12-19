@@ -241,6 +241,9 @@
       "street_view": "Vista da rua",
       "street_view_unavailable": "Street View não disponível perto desta localização",
       "title": "Visão Geral"
+    },
+    "protected_lands": {
+      "explanation": "A coleta é restrita aqui para proteger a natureza"
     }
   },
   "menu": {

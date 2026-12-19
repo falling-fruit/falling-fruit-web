@@ -241,6 +241,9 @@
       "street_view": "Vy från gatan",
       "street_view_unavailable": "Gatuvy är inte tillgängligt nära denna plats",
       "title": "Översikt"
+    },
+    "protected_lands": {
+      "explanation": "Plockning är begränsad här för att skydda naturen"
     }
   },
   "menu": {

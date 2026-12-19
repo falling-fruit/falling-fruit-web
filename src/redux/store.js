@@ -11,6 +11,7 @@ import mapReducer from './mapSlice'
 import miscReducer from './miscSlice'
 import panoramaReducer from './panoramaSlice'
 import placeReducer from './placeSlice'
+import protectedLandReducer from './protectedLandSlice'
 import reviewReducer from './reviewSlice'
 import saveReducer from './saveSlice'
 import settingsReducer from './settingsSlice'
@@ -33,6 +34,7 @@ export const store = configureStore({
     geolocation: geolocationReducer,
     place: placeReducer,
     type: typeReducer,
+    protectedLand: protectedLandReducer,
     viewport: viewportReducer,
     activity: activityReducer,
     connectivity: connectivityReducer,
