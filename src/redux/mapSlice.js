@@ -2,8 +2,7 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import i18next from 'i18next'
 import { toast } from 'react-toastify'
 
-import { MAX_CLUSTER_ZOOM } from '../constants/map'
-import { getClusters, getLocations } from '../utils/api'
+import { getMapPoints } from '../utils/api'
 import { currentPathWithView } from '../utils/appUrl'
 import isNetworkError from '../utils/isNetworkError'
 import {
@@ -13,10 +12,9 @@ import {
 } from './locationSlice'
 import { addLocationToList, removeLocationFromList } from './saveSlice'
 import { selectParams } from './selectParams'
-import { updateSelection } from './updateSelection'
 
-export const fetchMapLocations = createAsyncThunk(
-  'map/fetchMapLocations',
+export const fetchMapPoints = createAsyncThunk(
+  'map/fetchMapPoints',
   async (_, { getState }) => {
     const state = getState()
     const { types, muni } = state.filter
@@ -24,38 +22,17 @@ export const fetchMapLocations = createAsyncThunk(
 
     if (lastMapView) {
       const { bounds, zoom } = lastMapView
-      return await getLocations(
-        selectParams(
-          { types, muni, bounds, zoom, center: undefined },
-          { limit: 1000 },
-        ),
-      )
-    } else {
-      return []
-    }
-  },
-)
-
-export const fetchMapClusters = createAsyncThunk(
-  'map/fetchMapClusters',
-  async (_, { getState }) => {
-    const state = getState()
-    const { types, muni } = state.filter
-    const { lastMapView } = state.viewport
-
-    if (lastMapView) {
-      const { bounds, zoom } = lastMapView
-      return await getClusters(
+      return await getMapPoints(
         selectParams({
           types,
           muni,
           bounds,
-          zoom: Math.min(zoom + 1, MAX_CLUSTER_ZOOM),
+          zoom: zoom + 1,
           center: undefined,
         }),
       )
     } else {
-      return []
+      return { locations: [], clusters: [] }
     }
   },
 )
@@ -66,8 +43,8 @@ const mapSlice = createSlice({
     initialView: null,
     isLoading: true,
     locations: [],
-    isFilterUpdated: false,
     clusters: [],
+    latestPointsRequestId: null,
     googleMap: null,
     getGoogleMaps: null,
     placesReady: false,
@@ -105,13 +82,14 @@ const mapSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(updateSelection, (state) => {
-        state.isFilterUpdated = true
-      })
-      .addCase(fetchMapLocations.pending, (state) => {
+      .addCase(fetchMapPoints.pending, (state, action) => {
         state.isLoading = true
+        state.latestPointsRequestId = action.meta.requestId
       })
-      .addCase(fetchMapLocations.rejected, (state, action) => {
+      .addCase(fetchMapPoints.rejected, (state, action) => {
+        if (action.meta.requestId !== state.latestPointsRequestId) {
+          return
+        }
         state.isLoading = false
         if (!isNetworkError(action.error)) {
           toast.error(
@@ -123,25 +101,7 @@ const mapSlice = createSlice({
           )
         }
       })
-      .addCase(fetchMapClusters.pending, (state) => {
-        state.isLoading = true
-      })
-      .addCase(fetchMapClusters.rejected, (state, action) => {
-        state.isLoading = false
-        if (!isNetworkError(action.error)) {
-          toast.error(
-            i18next.t('error_message.api.fetch_clusters_failed', {
-              message:
-                action.error.message ||
-                i18next.t('error_message.unknown_error'),
-            }),
-          )
-        }
-      })
       .addCase(editExistingLocation.fulfilled, (state, action) => {
-        if (state.clusters.length) {
-          return
-        }
         const index = state.locations.findIndex(
           (loc) => loc.id === action.payload.id,
         )
@@ -153,55 +113,19 @@ const mapSlice = createSlice({
         }
       })
       .addCase(addNewLocation.fulfilled, (state, action) => {
-        if (state.clusters.length) {
-          return
-        }
         state.locations.push(action.payload)
       })
       .addCase(deleteExistingLocation.fulfilled, (state, action) => {
-        if (state.clusters.length) {
-          return
-        }
         state.locations = state.locations.filter(
           (loc) => loc.id !== action.payload,
         )
       })
-      .addCase(fetchMapLocations.fulfilled, (state, action) => {
-        if (!state.googleMap) {
+      .addCase(fetchMapPoints.fulfilled, (state, action) => {
+        if (action.meta.requestId !== state.latestPointsRequestId) {
           return
         }
-        const { north, east, south, west } = state.googleMap
-          .getBounds()
-          .toJSON()
-
-        if (state.isFilterUpdated) {
-          state.locations = action.payload
-          state.isFilterUpdated = false
-        } else {
-          const locationsInBounds = state.locations.filter(
-            ({ lat, lng }) =>
-              lat <= north && lng <= east && lat >= south && lng >= west,
-          )
-          const locationMap = new Map()
-
-          locationsInBounds.forEach((loc) => {
-            locationMap.set(loc.id, loc)
-          })
-
-          // add/overwrite with payload locations (these take priority)
-          action.payload.forEach((loc) => {
-            locationMap.set(loc.id, loc)
-          })
-
-          state.locations = Array.from(locationMap.values())
-        }
-
-        state.clusters = []
-        state.isLoading = false
-      })
-      .addCase(fetchMapClusters.fulfilled, (state, action) => {
-        state.clusters = action.payload
-        state.locations = []
+        state.locations = action.payload.locations
+        state.clusters = action.payload.clusters
         state.isLoading = false
       })
       .addCase(addLocationToList.fulfilled, (state, action) => {

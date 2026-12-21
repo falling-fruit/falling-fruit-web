@@ -28,7 +28,6 @@
     "api": {
       "add_location_list_failed": "Αποτυχία προσθήκης λίστας τοποθεσιών: {{message}}",
       "add_location_to_list_failed": "Αποτυχία προσθήκης τοποθεσίας στη λίστα: {{message}}",
-      "fetch_clusters_failed": "Σφάλμα ανάκτησης ομάδων: {{message}}",
       "fetch_filter_counts_failed": "Σφάλμα κατά τη λήψη των αριθμών φίλτρων: {{message}}",
       "fetch_import_failed": "Σφάλμα λήψης συνόλου δεδομένων {{id}}: {{message}}",
       "fetch_location_changes_failed": "Αποτυχία λήψης αλλαγών τοποθεσίας: {{message}}",
@@ -189,7 +188,6 @@
       "add_season_end": "Προσθήκη λήξης εποχής",
       "add_season_start": "Προσθήκη έναρξης εποχής",
       "confirm_still_exists": "Επιβεβαίωση ότι εξακολουθεί να υπάρχει",
-      "hidden_not_on_shared_map": "Κρυφό - δεν είναι προσβάσιμο από κοινόχρηστο χάρτη",
       "over_x_years_ago": "Πριν από πάνω από {{yearsAgo}} χρόνια",
       "report_comment_placeholder_no_longer_exists": "Δεν υπάρχει πλέον",
       "report_no_longer_exists": "Αναφορά ότι δεν υπάρχει πλέον",

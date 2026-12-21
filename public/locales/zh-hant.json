@@ -28,7 +28,6 @@
     "api": {
       "add_location_list_failed": "新增地點清單失敗：{{message}}",
       "add_location_to_list_failed": "新增地點至清單失敗：{{message}}",
-      "fetch_clusters_failed": "獲取群集失敗：{{message}}",
       "fetch_filter_counts_failed": "取得篩選計數時發生錯誤：{{message}}",
       "fetch_import_failed": "獲取數據集{{id}}失敗：{{message}}",
       "fetch_location_changes_failed": "獲取地點變更失敗：{{message}}",
@@ -189,7 +188,6 @@
       "add_season_end": "新增採收季結束",
       "add_season_start": "新增採收季開始",
       "confirm_still_exists": "確認仍然存在",
-      "hidden_not_on_shared_map": "已隱藏 - 無法從共享地圖存取",
       "over_x_years_ago": "超過{{yearsAgo}}年前",
       "report_comment_placeholder_no_longer_exists": "不再存在",
       "report_no_longer_exists": "舉報不再存在",

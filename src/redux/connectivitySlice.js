@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit'
 import isNetworkError from '../utils/isNetworkError'
 import { fetchFilterCounts } from './filterSlice'
 import { fetchListLocations } from './listSlice'
-import { fetchMapClusters, fetchMapLocations } from './mapSlice'
+import { fetchMapPoints } from './mapSlice'
 
 const connectivitySlice = createSlice({
   name: 'connectivity',
@@ -13,12 +13,7 @@ const connectivitySlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
-      .addCase(fetchMapLocations.rejected, (state, action) => {
-        if (isNetworkError(action.error)) {
-          state.isOffline = true
-        }
-      })
-      .addCase(fetchMapClusters.rejected, (state, action) => {
+      .addCase(fetchMapPoints.rejected, (state, action) => {
         if (isNetworkError(action.error)) {
           state.isOffline = true
         }
@@ -33,10 +28,7 @@ const connectivitySlice = createSlice({
           state.isOffline = true
         }
       })
-      .addCase(fetchMapLocations.fulfilled, (state) => {
-        state.isOffline = false
-      })
-      .addCase(fetchMapClusters.fulfilled, (state) => {
+      .addCase(fetchMapPoints.fulfilled, (state) => {
         state.isOffline = false
       })
       .addCase(fetchListLocations.fulfilled, (state) => {

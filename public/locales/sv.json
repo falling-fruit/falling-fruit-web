@@ -28,7 +28,6 @@
     "api": {
       "add_location_list_failed": "Misslyckades med att lägga till platslista: {{message}}",
       "add_location_to_list_failed": "Misslyckades med att lägga till plats i lista: {{message}}",
-      "fetch_clusters_failed": "Fel vid hämtning av kluster: {{message}}",
       "fetch_filter_counts_failed": "Fel vid hämtning av filterantal: {{message}}",
       "fetch_import_failed": "Fel vid hämtning av datamängd {{id}}: {{message}}",
       "fetch_location_changes_failed": "Hämtning av platsändringar misslyckades: {{message}}",
@@ -189,7 +188,6 @@
       "add_season_end": "Lägg till säsongsslut",
       "add_season_start": "Lägg till säsongsstart",
       "confirm_still_exists": "Bekräfta att den fortfarande finns",
-      "hidden_not_on_shared_map": "Dold - inte nåbar från delad karta",
       "over_x_years_ago": "Över {{yearsAgo}} år sedan",
       "report_comment_placeholder_no_longer_exists": "Finns inte längre",
       "report_no_longer_exists": "Rapportera att den inte längre finns",

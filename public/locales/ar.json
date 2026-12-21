@@ -28,7 +28,6 @@
     "api": {
       "add_location_list_failed": "فشل إضافة قائمة المواقع: {{message}}",
       "add_location_to_list_failed": "فشل إضافة الموقع إلى القائمة: {{message}}",
-      "fetch_clusters_failed": "خطأ في جلب المجموعات: {{message}}",
       "fetch_filter_counts_failed": "خطأ في جلب أعداد التصفية: {{message}}",
       "fetch_import_failed": "خطأ في جلب مجموعة البيانات {{id}}: {{message}}",
       "fetch_location_changes_failed": "فشل في جلب تغييرات الموقع: {{message}}",
@@ -189,7 +188,6 @@
       "add_season_end": "إضافة نهاية الموسم",
       "add_season_start": "إضافة بداية الموسم",
       "confirm_still_exists": "تأكيد أنه لا يزال موجوداً",
-      "hidden_not_on_shared_map": "مخفي - لا يمكن الوصول إليه من الخريطة المشتركة",
       "over_x_years_ago": "منذ أكثر من {{yearsAgo}} سنة",
       "report_comment_placeholder_no_longer_exists": "لم يعد موجودًا",
       "report_no_longer_exists": "الإبلاغ عن عدم وجوده",

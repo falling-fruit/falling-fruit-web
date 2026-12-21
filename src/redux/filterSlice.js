@@ -20,7 +20,7 @@ export const fetchFilterCounts = createAsyncThunk(
       const { muni } = state.filter
       const { bounds, zoom, center: _ } = lastMapView
       const counts = await getTypeCounts(
-        // Match zoom level used in getClusters
+        // Match zoom level used in getMapPoints
         // Wojtek: not sure why?
         selectParams({
           types: undefined,

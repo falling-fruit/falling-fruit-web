@@ -28,7 +28,6 @@
     "api": {
       "add_location_list_failed": "Nepodařilo se přidat seznam lokalit: {{message}}",
       "add_location_to_list_failed": "Nepodařilo se přidat lokalitu do seznamu: {{message}}",
-      "fetch_clusters_failed": "Chyba při načítání clusterů: {{message}}",
       "fetch_filter_counts_failed": "Chyba při načítání počtů filtrů: {{message}}",
       "fetch_import_failed": "Chyba při načítání datasetu {{id}}: {{message}}",
       "fetch_location_changes_failed": "Načítání změn lokalit selhalo: {{message}}",
@@ -189,7 +188,6 @@
       "add_season_end": "Přidat konec sezóny",
       "add_season_start": "Přidat začátek sezóny",
       "confirm_still_exists": "Potvrdit, že stále existuje",
-      "hidden_not_on_shared_map": "Skryto - nedostupné ze sdílené mapy",
       "over_x_years_ago": "Před více než {{yearsAgo}} lety",
       "report_comment_placeholder_no_longer_exists": "Již neexistuje",
       "report_no_longer_exists": "Nahlásit, že již neexistuje",

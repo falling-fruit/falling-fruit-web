@@ -28,7 +28,6 @@
     "api": {
       "add_location_list_failed": "Не удалось добавить список мест: {{message}}",
       "add_location_to_list_failed": "Не удалось добавить место в список: {{message}}",
-      "fetch_clusters_failed": "Ошибка при получении кластеров: {{message}}",
       "fetch_filter_counts_failed": "Ошибка при получении количества фильтров: {{message}}",
       "fetch_import_failed": "Ошибка при получении набора данных {{id}}: {{message}}",
       "fetch_location_changes_failed": "Не удалось получить изменения места: {{message}}",
@@ -189,7 +188,6 @@
       "add_season_end": "Добавить конец сезона",
       "add_season_start": "Добавить начало сезона",
       "confirm_still_exists": "Подтвердить, что существует",
-      "hidden_not_on_shared_map": "Скрыто - недоступно с общей карты",
       "over_x_years_ago": "Более {{yearsAgo}} лет назад",
       "report_comment_placeholder_no_longer_exists": "Больше не существует",
       "report_no_longer_exists": "Пожаловаться, что больше не существует",

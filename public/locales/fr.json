@@ -28,7 +28,6 @@
     "api": {
       "add_location_list_failed": "Échec de l'ajout de la liste de sites : {{message}}",
       "add_location_to_list_failed": "Échec de l'ajout du site à la liste : {{message}}",
-      "fetch_clusters_failed": "Erreur lors de la récupération des clusters : {{message}}",
       "fetch_filter_counts_failed": "Erreur lors de la récupération des compteurs de filtres : {{message}}",
       "fetch_import_failed": "Erreur lors de la récupération du jeu de données {{id}} : {{message}}",
       "fetch_location_changes_failed": "Échec de la récupération des changements de position : {{message}}",
@@ -189,7 +188,6 @@
       "add_season_end": "Ajouter la fin de saison",
       "add_season_start": "Ajouter le début de saison",
       "confirm_still_exists": "Confirmer qu'il existe toujours",
-      "hidden_not_on_shared_map": "Masqué - non accessible depuis la carte partagée",
       "over_x_years_ago": "Il y a plus de {{yearsAgo}} ans",
       "report_comment_placeholder_no_longer_exists": "N'existe plus",
       "report_no_longer_exists": "Signaler qu'il n'existe plus",

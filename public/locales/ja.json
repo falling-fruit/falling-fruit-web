@@ -28,7 +28,6 @@
     "api": {
       "add_location_list_failed": "場所リストの追加に失敗しました: {{message}}",
       "add_location_to_list_failed": "リストへの場所の追加に失敗しました: {{message}}",
-      "fetch_clusters_failed": "クラスターの取得エラー: {{message}}",
       "fetch_filter_counts_failed": "フィルターカウントの取得エラー: {{message}}",
       "fetch_import_failed": "データセット{{id}}の取得エラー: {{message}}",
       "fetch_location_changes_failed": "場所の変更の取得に失敗しました: {{message}}",
@@ -189,7 +188,6 @@
       "add_season_end": "旬の終了を追加",
       "add_season_start": "旬の開始を追加",
       "confirm_still_exists": "まだ存在することを確認",
-      "hidden_not_on_shared_map": "非表示 - 共有マップから到達できません",
       "over_x_years_ago": "{{yearsAgo}}年以上前",
       "report_comment_placeholder_no_longer_exists": "存在しなくなりました",
       "report_no_longer_exists": "存在しなくなったことを報告",

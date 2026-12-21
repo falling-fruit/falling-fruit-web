@@ -28,7 +28,6 @@
     "api": {
       "add_location_list_failed": "Fehler beim Hinzufügen der Standortliste: {{message}}",
       "add_location_to_list_failed": "Fehler beim Hinzufügen des Standorts zur Liste: {{message}}",
-      "fetch_clusters_failed": "Fehler beim Abrufen der Cluster: {{message}}",
       "fetch_filter_counts_failed": "Fehler beim Abrufen der Filterzähler: {{message}}",
       "fetch_import_failed": "Fehler beim Abrufen des Datensatzes {{id}}: {{message}}",
       "fetch_location_changes_failed": "Abrufen der Standortänderungen fehlgeschlagen: {{message}}",
@@ -189,7 +188,6 @@
       "add_season_end": "Saisonende hinzufügen",
       "add_season_start": "Saisonbeginn hinzufügen",
       "confirm_still_exists": "Bestätigen, dass es noch existiert",
-      "hidden_not_on_shared_map": "Versteckt - nicht über geteilte Karte erreichbar",
       "over_x_years_ago": "Vor über {{yearsAgo}} Jahren",
       "report_comment_placeholder_no_longer_exists": "Existiert nicht mehr",
       "report_no_longer_exists": "Melden, dass es nicht mehr existiert",

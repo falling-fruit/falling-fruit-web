@@ -15,7 +15,7 @@
   - Connects to the Redux store and populates `Map` with location and cluster data.
 - [`redux/mapSlice.js`](https://github.com/falling-fruit/falling-fruit-web/blob/main/src/redux/mapSlice.js)
   - Actions and reducers for changing internal view state of the map.
-  - Actions for fetching locations and clusters from the API.
+  - Action for fetching map points (locations and clusters) from the API.
 - [`redux/viewChange.js`](https://github.com/falling-fruit/falling-fruit-web/blob/main/src/redux/viewChange.js#L1)
   - Primary event handler called when the map loads or is moved by the user.
   - Dispatches actions to update the map view and fetch data.
