@@ -4,6 +4,7 @@ import styled from 'styled-components'
 const MAX_ZOOM_FACTOR = 4
 const CLICK_MOVE_THRESHOLD = 6
 const CLICK_TIME_THRESHOLD = 400
+const SWIPE_DISTANCE_THRESHOLD = 50
 
 const Viewport = styled.div`
   position: relative;
@@ -53,6 +54,8 @@ const ZoomableImage = ({
   onStepDown,
   onZoomOut,
   onZoomedChange,
+  onSwipeLeft,
+  onSwipeRight,
   resetSignal,
   ...props
 }) => {
@@ -69,6 +72,7 @@ const ZoomableImage = ({
   const clickCandidate = useRef(null)
   const movedDuringGesture = useRef(false)
   const pendingZoomPoint = useRef(null)
+  const swipeStart = useRef(null)
 
   const maxScale = naturalScale * MAX_ZOOM_FACTOR
 
@@ -288,6 +292,7 @@ const ZoomableImage = ({
       if (pointers.current.size === 2) {
         movedDuringGesture.current = true
         clickCandidate.current = null
+        swipeStart.current = null
         const pinch = getPinchState()
         gesture.current = {
           type: 'pinch',
@@ -301,6 +306,7 @@ const ZoomableImage = ({
           y: e.clientY,
           time: Date.now(),
         }
+        swipeStart.current = canPan ? null : { x: e.clientX, y: e.clientY }
         if (canPan) {
           gesture.current = {
             type: 'pan',
@@ -355,6 +361,7 @@ const ZoomableImage = ({
   const onPointerUp = useCallback(
     (e) => {
       const wasClickCandidate = clickCandidate.current
+      const wasSwipeStart = swipeStart.current
       pointers.current.delete(e.pointerId)
 
       if (pointers.current.size < 2 && gesture.current?.type === 'pinch') {
@@ -382,11 +389,27 @@ const ZoomableImage = ({
         ) {
           handleClick(wasClickCandidate.x, wasClickCandidate.y)
         }
+
+        if (wasSwipeStart && e.type !== 'pointercancel') {
+          const dx = e.clientX - wasSwipeStart.x
+          const dy = e.clientY - wasSwipeStart.y
+          if (
+            Math.abs(dx) > SWIPE_DISTANCE_THRESHOLD &&
+            Math.abs(dx) > Math.abs(dy)
+          ) {
+            if (dx < 0) {
+              onSwipeLeft?.()
+            } else {
+              onSwipeRight?.()
+            }
+          }
+        }
         clickCandidate.current = null
         movedDuringGesture.current = false
+        swipeStart.current = null
       }
     },
-    [canPan, offset, handleClick],
+    [canPan, offset, handleClick, onSwipeLeft, onSwipeRight],
   )
 
   return (
