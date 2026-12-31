@@ -60,6 +60,8 @@ const Lightbox = () => {
         onStepDown={stepDown}
         onZoomOut={zoomOut}
         onZoomedChange={onImageZoomedChange}
+        onSwipeLeft={isRTL ? decrementReviewImage : incrementReviewImage}
+        onSwipeRight={isRTL ? incrementReviewImage : decrementReviewImage}
       />
       <LightboxTopButtons onClose={close} />
       {hasMultiple && (
